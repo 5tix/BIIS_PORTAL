@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dashboard>
+  <Title Text="Service Count Per Month" />
+  <DataSources>
+    <SqlDataSource ComponentName="DataSource1">
+      <Name>CustomSqlQuery1</Name>
+      <Connection Name="BI_MSRS_OracleDataAccessClient" FromAppConfig="true" />
+      <Query Type="CustomSqlQuery" Name="CustomSqlQuery1">
+        <Sql>SELECT TO_CHAR(TRUNC(DATETIME_RECEIVED), 'MONTH') AS DATE_MONTH, UNIT_NAME, FULLNAME, COUNT(REQUEST_ID) FROM REQUEST_MAIN WHERE FULLNAME IS NOT NULL GROUP BY TO_CHAR(TRUNC(DATETIME_RECEIVED), 'MONTH'), UNIT_NAME, FULLNAME ORDER BY TO_CHAR(TRUNC(DATETIME_RECEIVED), 'MONTH'), UNIT_NAME, FULLNAME</Sql>
+      </Query>
+      <ConnectionOptions CloseConnection="true" CommandTimeout="0" />
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <Grid ComponentName="gridDashboardItem1" Name="Grid 1" ShowCaption="false" DataSource="DataSource1" DataMember="CustomSqlQuery1">
+      <DataItems>
+        <Dimension DataMember="FULLNAME" DefaultId="DataItem2" />
+        <Measure DataMember="COUNT(REQUEST_ID)" DefaultId="DataItem3">
+          <NumericFormat FormatType="Number" Precision="0" Unit="Ones" />
+        </Measure>
+      </DataItems>
+      <GridColumns>
+        <GridDimensionColumn>
+          <Dimension DefaultId="DataItem2" />
+        </GridDimensionColumn>
+        <GridMeasureColumn Name="SERVICE COUNT">
+          <Measure DefaultId="DataItem3" />
+          <Totals>
+            <Total Type="Sum" />
+          </Totals>
+        </GridMeasureColumn>
+      </GridColumns>
+      <GridOptions />
+    </Grid>
+    <ListBox ComponentName="listBoxDashboardItem1" Name="UNITS" DataSource="DataSource1" DataMember="CustomSqlQuery1" ListBoxType="Radio">
+      <DataItems>
+        <Dimension DataMember="UNIT_NAME" DefaultId="DataItem0" />
+      </DataItems>
+      <FilterDimensions>
+        <Dimension DefaultId="DataItem0" />
+      </FilterDimensions>
+    </ListBox>
+    <ComboBox ComponentName="comboBoxDashboardItem1" Name="MONTH" DataSource="DataSource1" DataMember="CustomSqlQuery1">
+      <DataItems>
+        <Dimension DataMember="DATE_MONTH" DefaultId="DataItem0" />
+      </DataItems>
+      <FilterDimensions>
+        <Dimension DefaultId="DataItem0" />
+      </FilterDimensions>
+    </ComboBox>
+  </Items>
+  <LayoutTree>
+    <LayoutGroup Weight="100">
+      <LayoutGroup Orientation="Vertical" Weight="100">
+        <LayoutGroup Weight="174.72035794183444">
+          <LayoutGroup Orientation="Vertical" Weight="44.956137043460764">
+            <LayoutItem DashboardItem="comboBoxDashboardItem1" Weight="10.560166419604878" />
+            <LayoutItem DashboardItem="listBoxDashboardItem1" Weight="79.352107667316659" />
+          </LayoutGroup>
+          <LayoutItem DashboardItem="gridDashboardItem1" Weight="304.48457884020814" />
+        </LayoutGroup>
+      </LayoutGroup>
+    </LayoutGroup>
+  </LayoutTree>
+</Dashboard>

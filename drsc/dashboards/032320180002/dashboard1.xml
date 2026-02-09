@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dashboard>
+  <Title Text="Service Summary" />
+  <DataSources>
+    <SqlDataSource ComponentName="DataSource1">
+      <Name>REQUEST_MAIN1</Name>
+      <Connection Name="BI_MSRS_OracleDataAccessClient" FromAppConfig="true" />
+      <Query Type="SelectQuery" Name="REQUEST_MAIN1">
+        <Tables>
+          <Table Name="REQUEST_MAIN" />
+          <Table Name="UNIT_EMP_LIST" />
+          <Table Name="UNIT_TABLE" />
+          <Table Name="STATUS_TABLE" />
+          <Table Name="CONCERN_TYPE_TABLE" />
+          <Table Name="CONTACT_TYPE_TABLE" />
+          <Relation Type="Inner" Parent="UNIT_EMP_LIST" Nested="REQUEST_MAIN">
+            <KeyColumn Parent="EMP_ID" Nested="EMP_ID" />
+          </Relation>
+          <Relation Type="Inner" Parent="REQUEST_MAIN" Nested="UNIT_TABLE">
+            <KeyColumn Parent="ASSISTANT_UNIT" Nested="UNIT_ID" />
+          </Relation>
+          <Relation Type="Inner" Parent="REQUEST_MAIN" Nested="STATUS_TABLE">
+            <KeyColumn Parent="TICKET_STATUS_ID" Nested="STATUS_ID" />
+          </Relation>
+          <Relation Type="Inner" Parent="REQUEST_MAIN" Nested="CONCERN_TYPE_TABLE">
+            <KeyColumn Parent="CONCERN_TYPE_ID" Nested="CONCERN_TYPE_ID" />
+          </Relation>
+          <Relation Type="Inner" Parent="REQUEST_MAIN" Nested="CONTACT_TYPE_TABLE">
+            <KeyColumn Parent="REQUEST_METHOD_ID" Nested="CONTACT_TYPE_ID" />
+          </Relation>
+        </Tables>
+        <Columns>
+          <Column Table="REQUEST_MAIN" Name="REQUEST_ID" />
+          <Column Table="REQUEST_MAIN" Name="RECEIVER_ID" />
+          <Column Table="REQUEST_MAIN" Name="RECEIVER_NAME" />
+          <Column Table="REQUEST_MAIN" Name="DATETIME_RECEIVED" />
+          <Column Table="REQUEST_MAIN" Name="REQUESTER_NAME" />
+          <Column Table="REQUEST_MAIN" Name="REQUESTER_OFFICE" />
+          <Column Table="REQUEST_MAIN" Name="OFFICE_LOCAL_NO" />
+          <Column Table="REQUEST_MAIN" Name="REQUEST_METHOD_ID" />
+          <Column Table="REQUEST_MAIN" Name="CONCERN_TYPE_ID" />
+          <Column Table="REQUEST_MAIN" Name="CONCERN_DETAILS" />
+          <Column Table="REQUEST_MAIN" Name="DATETIME_ASSIGNED_U" />
+          <Column Table="REQUEST_MAIN" Name="ASSISTANT_UNIT" />
+          <Column Table="REQUEST_MAIN" Name="UNIT_NAME" />
+          <Column Table="REQUEST_MAIN" Name="EMP_ID" />
+          <Column Table="REQUEST_MAIN" Name="FULLNAME" />
+          <Column Table="REQUEST_MAIN" Name="DATETIME_ASSIGNED" />
+          <Column Table="REQUEST_MAIN" Name="ASSIGNED_BY_ID" />
+          <Column Table="REQUEST_MAIN" Name="ASSIGNED_BY_NAME" />
+          <Column Table="REQUEST_MAIN" Name="DATETIME_CLOSED" />
+          <Column Table="REQUEST_MAIN" Name="TICKET_STATUS_ID" />
+          <Column Table="REQUEST_MAIN" Name="RETURN_COUNT" />
+          <Column Table="REQUEST_MAIN" Name="WORKMANSHIP" />
+          <Column Table="REQUEST_MAIN" Name="CLEANLINESS" />
+          <Column Table="REQUEST_MAIN" Name="RESPONSE_TIME" />
+          <Column Table="REQUEST_MAIN" Name="COURTESY" />
+          <Column Table="REQUEST_MAIN" Name="FEEDBACK_BY" />
+          <Column Table="REQUEST_MAIN" Name="SUGGESTIONS" />
+          <Column Table="UNIT_EMP_LIST" Name="EMP_ID" Alias="UNIT_EMP_LIST_EMP_ID" />
+          <Column Table="UNIT_EMP_LIST" Name="EMP_FULLNAME" />
+          <Column Table="UNIT_EMP_LIST" Name="UNIT_ID" />
+          <Column Table="UNIT_EMP_LIST" Name="STATUS" />
+          <Column Table="UNIT_EMP_LIST" Name="IS_MON" />
+          <Column Table="UNIT_EMP_LIST" Name="IS_TUE" />
+          <Column Table="UNIT_EMP_LIST" Name="IS_WED" />
+          <Column Table="UNIT_EMP_LIST" Name="IS_THR" />
+          <Column Table="UNIT_EMP_LIST" Name="IS_FRI" />
+          <Column Table="UNIT_EMP_LIST" Name="TIME_IN" />
+          <Column Table="UNIT_EMP_LIST" Name="TIME_OUT" />
+          <Column Table="UNIT_TABLE" Name="UNIT_ID" Alias="UNIT_TABLE_UNIT_ID" />
+          <Column Table="UNIT_TABLE" Name="UNIT_NAME" Alias="UNIT_TABLE_UNIT_NAME" />
+          <Column Table="UNIT_TABLE" Name="UNIT_ABBRE" />
+          <Column Table="STATUS_TABLE" Name="STATUS_ID" />
+          <Column Table="STATUS_TABLE" Name="STATUS_NAME" />
+          <Column Table="CONCERN_TYPE_TABLE" Name="CONCERN_TYPE_ID" Alias="CONCERN_TYPE_TABLE_CONCERN_TYPE_ID" />
+          <Column Table="CONCERN_TYPE_TABLE" Name="CONCERN_TYPE_NAME" />
+          <Column Table="CONTACT_TYPE_TABLE" Name="CONTACT_TYPE_ID" />
+          <Column Table="CONTACT_TYPE_TABLE" Name="CONTACT_TYPE_NAME" />
+        </Columns>
+      </Query>
+      <ConnectionOptions CloseConnection="true" CommandTimeout="0" />
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <Pie ComponentName="pieDashboardItem1" Name="SERVICE SUMMARY" ShowCaption="false" DataSource="DataSource1" DataMember="REQUEST_MAIN1" ShowPieCaptions="false">
+      <InteractivityOptions IsDrillDownEnabled="true" />
+      <DataItems>
+        <Measure DataMember="REQUEST_ID" Name="SERVICE COUNT" SummaryType="Count" DefaultId="DataItem0" />
+        <Dimension DataMember="UNIT_NAME" DefaultId="DataItem1" />
+        <Dimension DataMember="CONCERN_TYPE_NAME" DefaultId="DataItem2" />
+        <Dimension DataMember="CONCERN_TYPE_NAME" DefaultId="DataItem3" />
+        <Dimension DataMember="CONCERN_TYPE_NAME" DefaultId="DataItem4" />
+        <Dimension DataMember="CONCERN_TYPE_NAME" DefaultId="DataItem5" />
+        <Dimension DataMember="UNIT_NAME" DefaultId="DataItem7" />
+      </DataItems>
+      <Arguments>
+        <Argument DefaultId="DataItem7" />
+        <Argument DefaultId="DataItem5" />
+      </Arguments>
+      <Values>
+        <Value DefaultId="DataItem0" />
+      </Values>
+    </Pie>
+    <RangeFilter ComponentName="rangeFilterDashboardItem1" Name="RangeFilter 1" DataSource="DataSource1" DataMember="REQUEST_MAIN1">
+      <InteractivityOptions IgnoreMasterFilters="false" />
+      <DataItems>
+        <Measure DataMember="REQUEST_ID" SummaryType="Count" DefaultId="DataItem0" />
+        <Dimension DataMember="DATETIME_ASSIGNED" DateTimeGroupInterval="DayMonthYear" DefaultId="DataItem1" />
+      </DataItems>
+      <Argument DefaultId="DataItem1" />
+      <Series>
+        <Simple SeriesType="Line">
+          <Value DefaultId="DataItem0" />
+        </Simple>
+      </Series>
+    </RangeFilter>
+    <Pie ComponentName="pieDashboardItem2" Name="Pie 1" ShowCaption="false" DataSource="DataSource1" DataMember="REQUEST_MAIN1" ShowPieCaptions="false">
+      <DataItems>
+        <Measure DataMember="REQUEST_ID" SummaryType="Count" DefaultId="DataItem0" />
+        <Dimension DataMember="CONCERN_TYPE_NAME" DefaultId="DataItem1" />
+      </DataItems>
+      <Arguments>
+        <Argument DefaultId="DataItem1" />
+      </Arguments>
+      <Values>
+        <Value DefaultId="DataItem0" />
+      </Values>
+    </Pie>
+    <Chart ComponentName="chartDashboardItem1" Name="Chart 1" ShowCaption="false" DataSource="DataSource1" DataMember="REQUEST_MAIN1">
+      <ColoringOptions MeasuresColoringMode="Hue" />
+      <DataItems>
+        <Measure DataMember="RESPONSE_TIME" SummaryType="Average" DefaultId="DataItem0">
+          <NumericFormat FormatType="Number" />
+        </Measure>
+        <Measure DataMember="WORKMANSHIP" SummaryType="Average" DefaultId="DataItem1">
+          <NumericFormat FormatType="Number" />
+        </Measure>
+        <Measure DataMember="CLEANLINESS" SummaryType="Average" DefaultId="DataItem2">
+          <NumericFormat FormatType="Number" />
+        </Measure>
+        <Measure DataMember="COURTESY" SummaryType="Average" DefaultId="DataItem3">
+          <NumericFormat FormatType="Number" />
+        </Measure>
+      </DataItems>
+      <Panes>
+        <Pane Name="Pane 1">
+          <Series>
+            <Simple Name="RESPONSE TIME">
+              <Value DefaultId="DataItem0" />
+            </Simple>
+            <Simple Name="WORKMANSHIP">
+              <Value DefaultId="DataItem1" />
+            </Simple>
+            <Simple Name="CLEANLINESS">
+              <Value DefaultId="DataItem2" />
+            </Simple>
+            <Simple Name="COURTESY">
+              <Value DefaultId="DataItem3" />
+            </Simple>
+          </Series>
+        </Pane>
+      </Panes>
+    </Chart>
+  </Items>
+  <ColorScheme>
+    <Entry DataSource="DataSource1" DataMember="REQUEST_MAIN1" Color="-10382910">
+      <MeasureKey>
+        <Definition DataMember="RESPONSE_TIME" SummaryType="Average" />
+      </MeasureKey>
+    </Entry>
+    <Entry DataSource="DataSource1" DataMember="REQUEST_MAIN1" Color="-9460563">
+      <MeasureKey>
+        <Definition DataMember="WORKMANSHIP" SummaryType="Average" />
+      </MeasureKey>
+    </Entry>
+    <Entry DataSource="DataSource1" DataMember="REQUEST_MAIN1" Color="-11103112">
+      <MeasureKey>
+        <Definition DataMember="CLEANLINESS" SummaryType="Average" />
+      </MeasureKey>
+    </Entry>
+    <Entry DataSource="DataSource1" DataMember="REQUEST_MAIN1" Color="-5742496">
+      <MeasureKey>
+        <Definition DataMember="COURTESY" SummaryType="Average" />
+      </MeasureKey>
+    </Entry>
+  </ColorScheme>
+  <LayoutTree>
+    <LayoutGroup Weight="100">
+      <LayoutGroup Orientation="Vertical" Weight="100">
+        <LayoutGroup Weight="100">
+          <LayoutGroup Orientation="Vertical" Weight="121.54712186766062">
+            <LayoutGroup Weight="22.630133481646258">
+              <LayoutItem DashboardItem="rangeFilterDashboardItem1" Weight="32.434181002934451" />
+            </LayoutGroup>
+            <LayoutGroup Weight="177.36986651835372">
+              <LayoutItem DashboardItem="chartDashboardItem1" Weight="249.66975301847432" />
+              <LayoutGroup Orientation="Vertical" Weight="225.47847626470954">
+                <LayoutItem DashboardItem="pieDashboardItem1" Weight="164.96928989537045" />
+                <LayoutItem DashboardItem="pieDashboardItem2" Weight="189.77044314133698" />
+              </LayoutGroup>
+            </LayoutGroup>
+          </LayoutGroup>
+        </LayoutGroup>
+      </LayoutGroup>
+    </LayoutGroup>
+  </LayoutTree>
+</Dashboard>

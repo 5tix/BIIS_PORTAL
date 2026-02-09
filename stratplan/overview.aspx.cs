@@ -1,0 +1,122 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace BIIS_PORTAL.stratplan
+{
+    public partial class overview : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (Request.QueryString["y"] != null)
+            {
+                string stratdate = Request.QueryString["y"];
+                stratdate = "01-01-" + stratdate.Substring(0, 4);
+                Session["stratyear"] = stratdate;
+            }
+
+            string bspcquery = "SELECT * FROM (SELECT '1' AS STATUS_ID, 'ACCOMPLISHED' AS STATUS, COUNT(0) AS TOTALCOUNT FROM ACTION_STEPS A INNER JOIN BI_PLAN B ON A.BI_PARENT = B.STRAT_ID WHERE PERC_COMP = 100 AND STATUS_2 != 2 AND A.OFFICE_ID IN (SELECT SECTION_ID FROM SECTION_LKP WHERE CLUSTER_PARENT = :CLUSTER_PARENT) AND TRUNC(DEADLINE, 'YEAR') = TRUNC(TO_DATE(:STRAT_YEAR, 'MM-dd-yyyy'), 'YEAR') UNION SELECT '4' AS STATUS_ID, 'FOR IMPLEMENTATION' AS STATUS, COUNT(0) AS TOTALCOUNT FROM ACTION_STEPS A INNER JOIN BI_PLAN B ON A.BI_PARENT = B.STRAT_ID WHERE PERC_COMP < 100 AND TRUNC(DEADLINE) > TRUNC(SYSDATE) AND STATUS_2 = 1 AND A.OFFICE_ID IN (SELECT SECTION_ID FROM SECTION_LKP WHERE CLUSTER_PARENT = :CLUSTER_PARENT) AND TRUNC(DEADLINE, 'YEAR') = TRUNC(TO_DATE(:STRAT_YEAR, 'MM-dd-yyyy'), 'YEAR') UNION SELECT '2' AS STATUS_ID, 'ONGOING' AS STATUS, COUNT(0) AS TOTALCOUNT FROM ACTION_STEPS A INNER JOIN BI_PLAN B ON A.BI_PARENT = B.STRAT_ID WHERE PERC_COMP < 100 AND TRUNC(DEADLINE) > TRUNC(SYSDATE) AND STATUS_2 = 0 AND A.OFFICE_ID IN (SELECT SECTION_ID FROM SECTION_LKP WHERE CLUSTER_PARENT = :CLUSTER_PARENT) AND TRUNC(DEADLINE, 'YEAR') = TRUNC(TO_DATE(:STRAT_YEAR, 'MM-dd-yyyy'), 'YEAR') UNION SELECT '3' AS STATUS_ID, 'DELAYED' AS STATUS, COUNT(0) AS TOTALCOUNT FROM ACTION_STEPS A INNER JOIN BI_PLAN B ON A.BI_PARENT = B.STRAT_ID WHERE PERC_COMP < 100 AND TRUNC(DEADLINE) < TRUNC(SYSDATE) AND STATUS_2 != 2 AND A.OFFICE_ID IN (SELECT SECTION_ID FROM SECTION_LKP WHERE CLUSTER_PARENT = :CLUSTER_PARENT) AND TRUNC(DEADLINE, 'YEAR') = TRUNC(TO_DATE(:STRAT_YEAR, 'MM-dd-yyyy'), 'YEAR') UNION SELECT '5' AS STATUS_ID, 'CANCELLED' AS STATUS, COUNT(0) AS TOTALCOUNT FROM ACTION_STEPS A INNER JOIN BI_PLAN B ON A.BI_PARENT = B.STRAT_ID WHERE STATUS_2 = 2 AND A.OFFICE_ID IN (SELECT SECTION_ID FROM SECTION_LKP WHERE CLUSTER_PARENT = :CLUSTER_PARENT) AND TRUNC(DEADLINE, 'YEAR') = TRUNC(TO_DATE(:STRAT_YEAR, 'MM-dd-yyyy'), 'YEAR')) ORDER BY STATUS_ID";
+            sqlbspc1.SelectCommand = bspcquery;
+            sqlbspc2.SelectCommand = bspcquery;
+            sqlbspc3.SelectCommand = bspcquery;
+            sqlbspc4.SelectCommand = bspcquery;
+
+            string flquery = "SELECT 'ACCOMPLISHED: ' || SUM(CASE WHEN (PERC_COMP = 100 AND STATUS_2 != 2) THEN 1 ELSE 0 END) AS FINISHED, 'FOR IMPLEMENTATION: ' || SUM(CASE WHEN (PERC_COMP < 100 AND TRUNC(DEADLINE) > TRUNC(SYSDATE) AND STATUS_2 = 1) THEN 1 ELSE 0 END) AS FOR_IMPLEM, 'ONGOING: ' || SUM(CASE WHEN (PERC_COMP < 100 AND TRUNC(DEADLINE) > TRUNC(SYSDATE) AND STATUS_2 = 0) THEN 1 ELSE 0 END) AS ONGOING, 'DELAYED: ' || SUM(CASE WHEN (PERC_COMP < 100 AND TRUNC(DEADLINE) < TRUNC(SYSDATE) AND STATUS_2 != 2) THEN 1 ELSE 0 END) AS DELAYED, 'CANCELLED: ' || SUM(CASE WHEN (STATUS_2 = 2) THEN 1 ELSE 0 END) AS CANCELLED FROM ACTION_STEPS A INNER JOIN BI_PLAN B ON A.BI_PARENT = B.STRAT_ID WHERE A.OFFICE_ID IN (SELECT SECTION_ID FROM SECTION_LKP WHERE CLUSTER_PARENT = :CLUSTER_PARENT) AND TRUNC(DEADLINE, 'YEAR') = TRUNC(TO_DATE(:STRAT_YEAR, 'MM-dd-yyyy'), 'YEAR')";
+            sqlfl1.SelectCommand = flquery;
+            sqlfl2.SelectCommand = flquery;
+            sqlfl3.SelectCommand = flquery;
+            sqlfl4.SelectCommand = flquery;
+
+            string bscagvquery = "SELECT D.CLUSTER_NAME || ' Cluster' AS CLUSTER_PARENT, A.SECTION_ID, A.SECTION_NAME, (CASE WHEN B.STATUS IS NULL THEN 0 ELSE B.STATUS END) AS STATUS, (CASE WHEN B.TOTALPLANS IS NULL THEN 0 ELSE B.TOTALPLANS END) AS TOTALPLANS, (CASE WHEN B.TOTALSTEPS IS NULL THEN 0 ELSE B.TOTALSTEPS END) AS TOTALSTEPS, (CASE WHEN B.FINISHED IS NULL THEN 0 ELSE B.FINISHED END) AS FINISHED, (CASE WHEN B.ONGOING IS NULL THEN 0 ELSE B.ONGOING END) AS ONGOING, (CASE WHEN B.DELAYED IS NULL THEN 0 ELSE B.DELAYED END) AS DELAYED, (CASE WHEN B.FOR_IMPLEM IS NULL THEN 0 ELSE B.FOR_IMPLEM END) AS FOR_IMPLEM, (CASE WHEN B.CANCELLED IS NULL THEN 0 ELSE B.CANCELLED END) AS CANCELLED FROM SECTION_LKP A LEFT OUTER JOIN (SELECT A.OFFICE_ID, ROUND(AVG(PERC_COMP), 2) AS STATUS, COUNT(DISTINCT( BI_PARENT)) AS TOTALPLANS, COUNT(0) AS TOTALSTEPS, SUM(CASE WHEN (PERC_COMP = 100 AND STATUS_2 != 2) THEN 1 ELSE 0 END) AS FINISHED, SUM(CASE WHEN (PERC_COMP < 100 AND TRUNC(DEADLINE) > TRUNC(SYSDATE) AND STATUS_2 = 1) THEN 1 ELSE 0 END) AS FOR_IMPLEM, SUM(CASE WHEN (PERC_COMP < 100 AND TRUNC(DEADLINE) > TRUNC(SYSDATE) AND STATUS_2 = 0) THEN 1 ELSE 0 END) AS ONGOING, SUM(CASE WHEN (PERC_COMP < 100 AND TRUNC(DEADLINE) < TRUNC(SYSDATE) AND STATUS_2 != 2) THEN 1 ELSE 0 END) AS DELAYED, SUM(CASE WHEN (STATUS_2 = 2) THEN 1 ELSE 0 END) AS CANCELLED FROM ACTION_STEPS A INNER JOIN BI_PLAN B ON A.BI_PARENT = B.STRAT_ID WHERE TRUNC(DEADLINE, 'YEAR') = TRUNC(TO_DATE(:STRAT_YEAR, 'MM-dd-yyyy'), 'YEAR') GROUP BY A.OFFICE_ID) B ON A.SECTION_ID = B.OFFICE_ID INNER JOIN SECTION_LKP C ON A.SECTION_ID = C.SECTION_ID INNER JOIN CLUSTER_LKP D ON C.CLUSTER_PARENT = D.CLUSTER_ID WHERE A.CLUSTER_PARENT = :CLUSTER_PARENT";
+            sqlbscagv1.SelectCommand = bscagvquery;
+            sqlbscagv2.SelectCommand = bscagvquery;
+            sqlbscagv3.SelectCommand = bscagvquery;
+            sqlbscagv4.SelectCommand = bscagvquery;
+
+            //string bspcquery = "SELECT * FROM (SELECT '1' AS STATUS_ID, 'ACCOMPLISHED' AS STATUS, COUNT(0) AS TOTALCOUNT FROM ACTION_STEPS WHERE PERC_COMP = 100 AND STATUS_2 != 2 AND OFFICE_ID IN (SELECT SECTION_ID FROM SECTION_LKP WHERE CLUSTER_PARENT = :CLUSTER_PARENT) UNION SELECT '4' AS STATUS_ID, 'FOR IMPLEMENTATION' AS STATUS, COUNT(0) AS TOTALCOUNT FROM ACTION_STEPS WHERE PERC_COMP < 100 AND TRUNC(DEADLINE) > TRUNC(SYSDATE) AND STATUS_2 = 1 AND OFFICE_ID IN (SELECT SECTION_ID FROM SECTION_LKP WHERE CLUSTER_PARENT = :CLUSTER_PARENT) UNION SELECT '2' AS STATUS_ID, 'ONGOING' AS STATUS, COUNT(0) AS TOTALCOUNT FROM ACTION_STEPS WHERE PERC_COMP < 100 AND TRUNC(DEADLINE) > TRUNC(SYSDATE) AND STATUS_2 = 0 AND OFFICE_ID IN (SELECT SECTION_ID FROM SECTION_LKP WHERE CLUSTER_PARENT = :CLUSTER_PARENT) UNION SELECT '3' AS STATUS_ID, 'DELAYED' AS STATUS, COUNT(0) AS TOTALCOUNT FROM ACTION_STEPS WHERE PERC_COMP < 100 AND TRUNC(DEADLINE) < TRUNC(SYSDATE) AND STATUS_2 != 2 AND OFFICE_ID IN (SELECT SECTION_ID FROM SECTION_LKP WHERE CLUSTER_PARENT = :CLUSTER_PARENT) UNION SELECT '5' AS STATUS_ID, 'CANCELLED' AS STATUS, COUNT(0) AS TOTALCOUNT FROM ACTION_STEPS WHERE STATUS_2 = 2 AND OFFICE_ID IN (SELECT SECTION_ID FROM SECTION_LKP WHERE CLUSTER_PARENT = :CLUSTER_PARENT)) ORDER BY STATUS_ID";
+            //sqlbspc1.SelectCommand = bspcquery;
+            //sqlbspc2.SelectCommand = bspcquery;
+            //sqlbspc3.SelectCommand = bspcquery;
+            //sqlbspc4.SelectCommand = bspcquery;
+
+            //string flquery = "SELECT 'ACCOMPLISHED: ' || SUM(CASE WHEN (PERC_COMP = 100 AND STATUS_2 != 2) THEN 1 ELSE 0 END) AS FINISHED, 'FOR IMPLEMENTATION: ' || SUM(CASE WHEN (PERC_COMP < 100 AND TRUNC(DEADLINE) > TRUNC(SYSDATE) AND STATUS_2 = 1) THEN 1 ELSE 0 END) AS FOR_IMPLEM, 'ONGOING: ' || SUM(CASE WHEN (PERC_COMP < 100 AND TRUNC(DEADLINE) > TRUNC(SYSDATE) AND STATUS_2 = 0) THEN 1 ELSE 0 END) AS ONGOING, 'DELAYED: ' || SUM(CASE WHEN (PERC_COMP < 100 AND TRUNC(DEADLINE) < TRUNC(SYSDATE) AND STATUS_2 != 2) THEN 1 ELSE 0 END) AS DELAYED, 'CANCELLED: ' || SUM(CASE WHEN (STATUS_2 = 2) THEN 1 ELSE 0 END) AS CANCELLED FROM ACTION_STEPS WHERE OFFICE_ID IN (SELECT SECTION_ID FROM SECTION_LKP WHERE CLUSTER_PARENT = :CLUSTER_PARENT)";
+            //sqlfl1.SelectCommand = flquery;
+            //sqlfl2.SelectCommand = flquery;
+            //sqlfl3.SelectCommand = flquery;
+            //sqlfl4.SelectCommand = flquery;
+
+            //string bscagvquery = "SELECT D.CLUSTER_NAME || ' Cluster' AS CLUSTER_PARENT, A.SECTION_ID, A.SECTION_NAME, (CASE WHEN B.STATUS IS NULL THEN 0 ELSE B.STATUS END) AS STATUS, (CASE WHEN B.TOTALPLANS IS NULL THEN 0 ELSE B.TOTALPLANS END) AS TOTALPLANS, (CASE WHEN B.TOTALSTEPS IS NULL THEN 0 ELSE B.TOTALSTEPS END) AS TOTALSTEPS, (CASE WHEN B.FINISHED IS NULL THEN 0 ELSE B.FINISHED END) AS FINISHED, (CASE WHEN B.ONGOING IS NULL THEN 0 ELSE B.ONGOING END) AS ONGOING, (CASE WHEN B.DELAYED IS NULL THEN 0 ELSE B.DELAYED END) AS DELAYED, (CASE WHEN B.FOR_IMPLEM IS NULL THEN 0 ELSE B.FOR_IMPLEM END) AS FOR_IMPLEM, (CASE WHEN B.CANCELLED IS NULL THEN 0 ELSE B.CANCELLED END) AS CANCELLED FROM SECTION_LKP A LEFT OUTER JOIN (SELECT OFFICE_ID, ROUND(AVG(PERC_COMP), 2) AS STATUS, COUNT(DISTINCT( BI_PARENT)) AS TOTALPLANS, COUNT(0) AS TOTALSTEPS, SUM(CASE WHEN (PERC_COMP = 100 AND STATUS_2 != 2) THEN 1 ELSE 0 END) AS FINISHED, SUM(CASE WHEN (PERC_COMP < 100 AND TRUNC(DEADLINE) > TRUNC(SYSDATE) AND STATUS_2 = 1) THEN 1 ELSE 0 END) AS FOR_IMPLEM, SUM(CASE WHEN (PERC_COMP < 100 AND TRUNC(DEADLINE) > TRUNC(SYSDATE) AND STATUS_2 = 0) THEN 1 ELSE 0 END) AS ONGOING, SUM(CASE WHEN (PERC_COMP < 100 AND TRUNC(DEADLINE) < TRUNC(SYSDATE) AND STATUS_2 != 2) THEN 1 ELSE 0 END) AS DELAYED, SUM(CASE WHEN (STATUS_2 = 2) THEN 1 ELSE 0 END) AS CANCELLED FROM ACTION_STEPS GROUP BY OFFICE_ID) B ON A.SECTION_ID = B.OFFICE_ID INNER JOIN SECTION_LKP C ON A.SECTION_ID = C.SECTION_ID INNER JOIN CLUSTER_LKP D ON C.CLUSTER_PARENT = D.CLUSTER_ID WHERE A.CLUSTER_PARENT = :CLUSTER_PARENT";
+            //sqlbscagv1.SelectCommand = flquery;
+            //sqlbscagv2.SelectCommand = flquery;
+            //sqlbscagv3.SelectCommand = flquery;
+            //sqlbscagv4.SelectCommand = flquery;
+        }
+
+        protected void Unnamed_HtmlDataCellPrepared(object sender, DevExpress.Web.ASPxGridViewTableDataCellEventArgs e)
+        {
+            if (e.DataColumn.FieldName == "HyperLinkColumn1")
+            {
+                try
+                {
+                    e.Cell.BackColor = System.Drawing.ColorTranslator.FromHtml("#10c469");
+                    e.Cell.ForeColor = System.Drawing.ColorTranslator.FromHtml("#ffffff");
+                }
+                catch (Exception ee)
+                {
+
+                }
+            }
+            else if (e.DataColumn.FieldName == "HyperLinkColumn2")
+            {
+                try
+                {
+                    e.Cell.BackColor = System.Drawing.ColorTranslator.FromHtml("#f9c851");
+                    e.Cell.ForeColor = System.Drawing.ColorTranslator.FromHtml("#ffffff");
+                }
+                catch (Exception ee)
+                {
+
+                }
+            }
+            else if (e.DataColumn.FieldName == "HyperLinkColumn3")
+            {
+                try
+                {
+                    e.Cell.BackColor = System.Drawing.ColorTranslator.FromHtml("#ff5b5b");
+                    e.Cell.ForeColor = System.Drawing.ColorTranslator.FromHtml("#ffffff");
+                }
+                catch (Exception ee)
+                {
+
+                }
+            }
+            else if (e.DataColumn.FieldName == "HyperLinkColumn4")
+            {
+                try
+                {
+                    e.Cell.BackColor = System.Drawing.ColorTranslator.FromHtml("#ffffff");
+                    e.Cell.ForeColor = System.Drawing.ColorTranslator.FromHtml("#000000");
+                }
+                catch (Exception ee)
+                {
+
+                }
+            }
+            else if (e.DataColumn.FieldName == "HyperLinkColumn5")
+            {
+                try
+                {
+                    e.Cell.BackColor = System.Drawing.ColorTranslator.FromHtml("#333333");
+                    e.Cell.ForeColor = System.Drawing.ColorTranslator.FromHtml("#ffffff");
+                }
+                catch (Exception ee)
+                {
+
+                }
+            }
+        }
+    }
+}

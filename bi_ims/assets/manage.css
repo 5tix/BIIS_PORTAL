@@ -1,0 +1,37 @@
+﻿.dxmLite_MaterialCompact .dxctToolbar_MaterialCompact.dxm-main.dxmtb {
+    background-color: #fcfcfc !important;
+}
+
+.btn-margin-5 {
+    margin: 5px;
+}
+
+.remove-button {
+    display: none;
+}
+
+.dxpcLite_MaterialCompact .dxpc-content, .dxdpLite_MaterialCompact .dxpc-content {
+    padding: 0 !important;
+}
+
+.captionCell {
+    min-width: 120px !important;
+    font-weight: bold;
+}
+
+.dxflRequired_MaterialCompact {
+    color: red !important;
+}
+
+.dropDownWindow {
+    background-color: #EDEDED;
+}
+.listBox {
+    border-bottom-color: #DCDCDC;
+}
+.dxTheme-Office365Dark .dropDownWindow {
+    background-color: #222222;
+}
+.dxTheme-Office365Dark .listBox {
+    border-bottom-color: black;
+}

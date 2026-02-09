@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="urn:interpol:ws:wsp:nomtdsltd" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="urn:interpol:ws:wsp:nomtdsltd" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Test</wsdl:documentation>
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="urn:interpol:ws:wsp:nomtdsltd">
+      <s:element name="Search">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DIN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CountryOfRegistration" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TypeOfDocument" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="NbRecord" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchResult" type="tns:Answer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Answer">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="resultCode" type="tns:Result" />
+          <s:element minOccurs="1" maxOccurs="1" name="resultOtherCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="requestId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="referenceInCountry" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="data" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="xmlData">
+            <s:complexType mixed="true">
+              <s:sequence>
+                <s:any />
+              </s:sequence>
+            </s:complexType>
+          </s:element>
+          <s:element minOccurs="0" maxOccurs="1" name="binaryFile" type="tns:ArrayOfFile" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="Result">
+        <s:restriction base="s:string">
+          <s:enumeration value="NO_ERROR" />
+          <s:enumeration value="NO_ANSWER" />
+          <s:enumeration value="INVALID_SEARCH_ERROR" />
+          <s:enumeration value="UNEXPECTED_ERROR" />
+          <s:enumeration value="TOO_MANY_ANSWERS" />
+          <s:enumeration value="ACCESS_DENIED" />
+          <s:enumeration value="OTHER_ERROR_CODE" />
+          <s:enumeration value="TIME_OUT" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfFile">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="File" nillable="true" type="tns:File" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="File">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="type" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="fileName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="binData" type="s:base64Binary" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AdministrativeToken" type="tns:AdministrativeToken" />
+      <s:complexType name="AdministrativeToken">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="EnquiriesReference" type="s:string" />
+        </s:sequence>
+        <s:anyAttribute />
+      </s:complexType>
+      <s:element name="UserInformation" type="tns:UserInformation" />
+      <s:complexType name="UserInformation">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ShortUserInformation">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ReferenceInCountry" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ShortUserInformation">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+        </s:sequence>
+        <s:anyAttribute />
+      </s:complexType>
+      <s:element name="Details">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Id" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DetailsResult" type="tns:Answer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UsernameToken" type="tns:UsernameToken" />
+      <s:complexType name="UsernameToken">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+        </s:sequence>
+        <s:attribute name="Version" type="s:string" />
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="SearchSoapIn">
+    <wsdl:part name="parameters" element="tns:Search" />
+  </wsdl:message>
+  <wsdl:message name="SearchSoapOut">
+    <wsdl:part name="parameters" element="tns:SearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="SearchAdministrativeToken">
+    <wsdl:part name="AdministrativeToken" element="tns:AdministrativeToken" />
+  </wsdl:message>
+  <wsdl:message name="SearchUserInformation">
+    <wsdl:part name="UserInformation" element="tns:UserInformation" />
+  </wsdl:message>
+  <wsdl:message name="DetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:Details" />
+  </wsdl:message>
+  <wsdl:message name="DetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:DetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="DetailsAdministrativeToken">
+    <wsdl:part name="AdministrativeToken" element="tns:AdministrativeToken" />
+  </wsdl:message>
+  <wsdl:message name="DetailsUserInformation">
+    <wsdl:part name="UserInformation" element="tns:UserInformation" />
+  </wsdl:message>
+  <wsdl:message name="SecurityUsernameToken">
+    <wsdl:part name="UsernameToken" element="tns:UsernameToken" />
+  </wsdl:message>
+  <wsdl:portType name="NOMTDSoap">
+    <wsdl:operation name="Search">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Search a document in SLTD and nominal databases on the basis of one or more criteria</wsdl:documentation>
+      <wsdl:input message="tns:SearchSoapIn" />
+      <wsdl:output message="tns:SearchSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Details">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return details for a document from his unique id</wsdl:documentation>
+      <wsdl:input message="tns:DetailsSoapIn" />
+      <wsdl:output message="tns:DetailsSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="NOMTDSoap" type="tns:NOMTDSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Search">
+      <soap:operation soapAction="urn:interpol:ws:wsp:nomtdsltd/Search" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SearchAdministrativeToken" part="AdministrativeToken" use="literal" />
+        <soap:header message="tns:SearchUserInformation" part="UserInformation" use="literal" />
+        <soap:header message="tns:SecurityUsernameToken" part="UsernameToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Details">
+      <soap:operation soapAction="urn:interpol:ws:wsp:nomtdsltd/Details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:DetailsAdministrativeToken" part="AdministrativeToken" use="literal" />
+        <soap:header message="tns:DetailsUserInformation" part="UserInformation" use="literal" />
+        <soap:header message="tns:SecurityUsernameToken" part="UsernameToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="NOMTD">
+    <wsdl:port name="NOMTDSoap" binding="tns:NOMTDSoap">
+      <soap:address location="http://10.1.1.42:248/WSP/1.1/bc/tdawnsltd.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

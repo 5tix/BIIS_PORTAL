@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dashboard>
+  <Title Text="Service List" />
+  <DataSources>
+    <SqlDataSource ComponentName="DataSource1">
+      <Name>REQUEST_MAIN1</Name>
+      <Connection Name="BI_MSRS_OracleDataAccessClient" FromAppConfig="true" />
+      <Query Type="SelectQuery" Name="REQUEST_MAIN1">
+        <Tables>
+          <Table Name="REQUEST_MAIN" />
+          <Table Name="CONCERN_TYPE_TABLE" />
+          <Table Name="CONTACT_TYPE_TABLE" />
+          <Table Name="UNIT_EMP_LIST" />
+          <Table Name="STATUS_TABLE" />
+          <Table Name="UNIT_TABLE" />
+          <Relation Type="Inner" Parent="CONCERN_TYPE_TABLE" Nested="REQUEST_MAIN">
+            <KeyColumn Parent="CONCERN_TYPE_ID" Nested="CONCERN_TYPE_ID" />
+          </Relation>
+          <Relation Type="Inner" Parent="REQUEST_MAIN" Nested="CONTACT_TYPE_TABLE">
+            <KeyColumn Parent="REQUEST_METHOD_ID" Nested="CONTACT_TYPE_ID" />
+          </Relation>
+          <Relation Type="Inner" Parent="REQUEST_MAIN" Nested="UNIT_EMP_LIST">
+            <KeyColumn Parent="EMP_ID" Nested="EMP_ID" />
+          </Relation>
+          <Relation Type="Inner" Parent="REQUEST_MAIN" Nested="STATUS_TABLE">
+            <KeyColumn Parent="TICKET_STATUS_ID" Nested="STATUS_ID" />
+          </Relation>
+          <Relation Type="Inner" Parent="REQUEST_MAIN" Nested="UNIT_TABLE">
+            <KeyColumn Parent="ASSISTANT_UNIT" Nested="UNIT_ID" />
+          </Relation>
+        </Tables>
+        <Columns>
+          <Column Table="REQUEST_MAIN" Name="REQUEST_ID" />
+          <Column Table="REQUEST_MAIN" Name="RECEIVER_ID" />
+          <Column Table="REQUEST_MAIN" Name="RECEIVER_NAME" />
+          <Column Table="REQUEST_MAIN" Name="DATETIME_RECEIVED" />
+          <Column Table="REQUEST_MAIN" Name="REQUESTER_NAME" />
+          <Column Table="REQUEST_MAIN" Name="REQUESTER_OFFICE" />
+          <Column Table="REQUEST_MAIN" Name="OFFICE_LOCAL_NO" />
+          <Column Table="REQUEST_MAIN" Name="REQUEST_METHOD_ID" />
+          <Column Table="REQUEST_MAIN" Name="CONCERN_TYPE_ID" />
+          <Column Table="REQUEST_MAIN" Name="CONCERN_DETAILS" />
+          <Column Table="REQUEST_MAIN" Name="DATETIME_ASSIGNED_U" />
+          <Column Table="REQUEST_MAIN" Name="ASSISTANT_UNIT" />
+          <Column Table="REQUEST_MAIN" Name="UNIT_NAME" />
+          <Column Table="REQUEST_MAIN" Name="EMP_ID" />
+          <Column Table="REQUEST_MAIN" Name="FULLNAME" />
+          <Column Table="REQUEST_MAIN" Name="DATETIME_ASSIGNED" />
+          <Column Table="REQUEST_MAIN" Name="ASSIGNED_BY_ID" />
+          <Column Table="REQUEST_MAIN" Name="ASSIGNED_BY_NAME" />
+          <Column Table="REQUEST_MAIN" Name="DATETIME_CLOSED" />
+          <Column Table="REQUEST_MAIN" Name="TICKET_STATUS_ID" />
+          <Column Table="REQUEST_MAIN" Name="RETURN_COUNT" />
+          <Column Table="REQUEST_MAIN" Name="WORKMANSHIP" />
+          <Column Table="REQUEST_MAIN" Name="CLEANLINESS" />
+          <Column Table="REQUEST_MAIN" Name="RESPONSE_TIME" />
+          <Column Table="REQUEST_MAIN" Name="COURTESY" />
+          <Column Table="REQUEST_MAIN" Name="FEEDBACK_BY" />
+          <Column Table="REQUEST_MAIN" Name="SUGGESTIONS" />
+          <Column Table="CONCERN_TYPE_TABLE" Name="CONCERN_TYPE_ID" Alias="CONCERN_TYPE_TABLE_CONCERN_TYPE_ID" />
+          <Column Table="CONCERN_TYPE_TABLE" Name="CONCERN_TYPE_NAME" />
+          <Column Table="CONTACT_TYPE_TABLE" Name="CONTACT_TYPE_ID" />
+          <Column Table="CONTACT_TYPE_TABLE" Name="CONTACT_TYPE_NAME" />
+          <Column Table="UNIT_EMP_LIST" Name="EMP_ID" Alias="UNIT_EMP_LIST_EMP_ID" />
+          <Column Table="UNIT_EMP_LIST" Name="EMP_FULLNAME" />
+          <Column Table="UNIT_EMP_LIST" Name="UNIT_ID" />
+          <Column Table="UNIT_EMP_LIST" Name="STATUS" />
+          <Column Table="UNIT_EMP_LIST" Name="IS_MON" />
+          <Column Table="UNIT_EMP_LIST" Name="IS_TUE" />
+          <Column Table="UNIT_EMP_LIST" Name="IS_WED" />
+          <Column Table="UNIT_EMP_LIST" Name="IS_THR" />
+          <Column Table="UNIT_EMP_LIST" Name="IS_FRI" />
+          <Column Table="UNIT_EMP_LIST" Name="TIME_IN" />
+          <Column Table="UNIT_EMP_LIST" Name="TIME_OUT" />
+          <Column Table="STATUS_TABLE" Name="STATUS_ID" />
+          <Column Table="STATUS_TABLE" Name="STATUS_NAME" />
+          <Column Table="UNIT_TABLE" Name="UNIT_ID" Alias="UNIT_TABLE_UNIT_ID" />
+          <Column Table="UNIT_TABLE" Name="UNIT_NAME" Alias="UNIT_TABLE_UNIT_NAME" />
+          <Column Table="UNIT_TABLE" Name="UNIT_ABBRE" />
+        </Columns>
+      </Query>
+      <ConnectionOptions CloseConnection="true" CommandTimeout="0" />
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <Grid ComponentName="gridDashboardItem1" Name="Grid 1" ShowCaption="false" DataSource="DataSource1" DataMember="REQUEST_MAIN1">
+      <DataItems>
+        <Dimension DataMember="REQUEST_ID" DefaultId="DataItem0" />
+        <Dimension DataMember="DATETIME_RECEIVED" DateTimeGroupInterval="DateHourMinute" DefaultId="DataItem1" />
+        <Dimension DataMember="DATETIME_ASSIGNED" DateTimeGroupInterval="DateHourMinute" DefaultId="DataItem2" />
+        <Dimension DataMember="DATETIME_CLOSED" DateTimeGroupInterval="DateHourMinute" DefaultId="DataItem3" />
+        <Dimension DataMember="EMP_FULLNAME" DefaultId="DataItem4" />
+        <Dimension DataMember="STATUS_NAME" DefaultId="DataItem5" />
+        <Dimension DataMember="UNIT_TABLE_UNIT_NAME" DefaultId="DataItem6" />
+        <Dimension DataMember="CONCERN_DETAILS" DefaultId="DataItem7" />
+        <Dimension DataMember="CONCERN_TYPE_NAME" DefaultId="DataItem8" />
+        <Measure DataMember="DATETIME_CLOSED" SummaryType="Count" DefaultId="DataItem10" />
+        <Measure DataMember="DATETIME_CLOSED" SummaryType="Count" DefaultId="DataItem11" />
+      </DataItems>
+      <GridColumns>
+        <GridDimensionColumn Name="SERVICE ID">
+          <Dimension DefaultId="DataItem0" />
+          <Totals>
+            <Total />
+          </Totals>
+        </GridDimensionColumn>
+        <GridDimensionColumn Name="CONCERN">
+          <Dimension DefaultId="DataItem8" />
+        </GridDimensionColumn>
+        <GridDimensionColumn Name="DETAILS">
+          <Dimension DefaultId="DataItem7" />
+        </GridDimensionColumn>
+        <GridDimensionColumn Name="UNIT">
+          <Dimension DefaultId="DataItem6" />
+        </GridDimensionColumn>
+        <GridDimensionColumn Name="DATETIME RECEIVED">
+          <Dimension DefaultId="DataItem1" />
+        </GridDimensionColumn>
+        <GridDimensionColumn Name="DATETIME ASSIGNED">
+          <Dimension DefaultId="DataItem2" />
+        </GridDimensionColumn>
+        <GridDimensionColumn Name="DATETIME CLOSED">
+          <Dimension DefaultId="DataItem3" />
+        </GridDimensionColumn>
+        <GridDimensionColumn Name="FULLNAME">
+          <Dimension DefaultId="DataItem4" />
+        </GridDimensionColumn>
+        <GridDimensionColumn Name="STATUS">
+          <Dimension DefaultId="DataItem5" />
+        </GridDimensionColumn>
+      </GridColumns>
+      <GridOptions />
+    </Grid>
+    <ListBox ComponentName="listBoxDashboardItem1" Name="UNITS" DataSource="DataSource1" DataMember="REQUEST_MAIN1" ListBoxType="Radio">
+      <DataItems>
+        <Dimension DataMember="UNIT_TABLE_UNIT_NAME" DefaultId="DataItem0" />
+      </DataItems>
+      <FilterDimensions>
+        <Dimension DefaultId="DataItem0" />
+      </FilterDimensions>
+    </ListBox>
+    <ListBox ComponentName="listBoxDashboardItem2" Name="ListBox 2" ShowCaption="false" DataSource="DataSource1" DataMember="REQUEST_MAIN1" ListBoxType="Radio">
+      <InteractivityOptions IgnoreMasterFilters="false" />
+      <DataItems>
+        <Dimension DataMember="EMP_FULLNAME" DefaultId="DataItem0" />
+      </DataItems>
+      <FilterDimensions>
+        <Dimension DefaultId="DataItem0" />
+      </FilterDimensions>
+    </ListBox>
+  </Items>
+  <LayoutTree>
+    <LayoutGroup Weight="100">
+      <LayoutGroup Orientation="Vertical" Weight="100">
+        <LayoutGroup Weight="153.17018909899889">
+          <LayoutGroup Orientation="Vertical" Weight="28.124774929778084">
+            <LayoutItem DashboardItem="listBoxDashboardItem1" Weight="17.554667712611096" />
+            <LayoutItem DashboardItem="listBoxDashboardItem2" Weight="76.104954089391128" />
+          </LayoutGroup>
+          <LayoutGroup Orientation="Vertical" Weight="171.87522507022194">
+            <LayoutItem DashboardItem="gridDashboardItem1" Weight="286.5861650503478" />
+          </LayoutGroup>
+        </LayoutGroup>
+      </LayoutGroup>
+    </LayoutGroup>
+  </LayoutTree>
+</Dashboard>

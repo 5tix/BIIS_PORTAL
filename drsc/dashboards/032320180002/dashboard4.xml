@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dashboard>
+  <Title Text="Service Count For This Week" />
+  <DataSources>
+    <SqlDataSource ComponentName="DataSource1">
+      <Name>CustomSqlQuery1</Name>
+      <Connection Name="BI_MSRS_OracleDataAccessClient" FromAppConfig="true" />
+      <Query Type="CustomSqlQuery" Name="CustomSqlQuery1">
+        <Sql>SELECT UNIT_NAME, FULLNAME, COUNT(REQUEST_ID) FROM REQUEST_MAIN WHERE FULLNAME IS NOT NULL AND TO_CHAR(TRUNC(DATETIME_RECEIVED), 'WW') = TO_CHAR(TRUNC(SYSDATE), 'WW') GROUP BY UNIT_NAME, FULLNAME</Sql>
+      </Query>
+      <ConnectionOptions CloseConnection="true" />
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <Grid ComponentName="gridDashboardItem1" Name="Grid 1" ShowCaption="false" DataSource="DataSource1" DataMember="CustomSqlQuery1">
+      <DataItems>
+        <Dimension DataMember="FULLNAME" DefaultId="DataItem0" />
+        <Measure DataMember="COUNT(REQUEST_ID)" DefaultId="DataItem1">
+          <NumericFormat FormatType="Number" Precision="0" Unit="Ones" />
+        </Measure>
+      </DataItems>
+      <GridColumns>
+        <GridDimensionColumn>
+          <Dimension DefaultId="DataItem0" />
+        </GridDimensionColumn>
+        <GridMeasureColumn Name="COUNT">
+          <Measure DefaultId="DataItem1" />
+          <Totals>
+            <Total Type="Sum" />
+          </Totals>
+        </GridMeasureColumn>
+      </GridColumns>
+      <GridOptions />
+    </Grid>
+    <ListBox ComponentName="listBoxDashboardItem1" Name="UNIT" DataSource="DataSource1" DataMember="CustomSqlQuery1" ListBoxType="Radio">
+      <DataItems>
+        <Dimension DataMember="UNIT_NAME" DefaultId="DataItem0" />
+      </DataItems>
+      <FilterDimensions>
+        <Dimension DefaultId="DataItem0" />
+      </FilterDimensions>
+    </ListBox>
+  </Items>
+  <LayoutTree>
+    <LayoutGroup Weight="100">
+      <LayoutItem DashboardItem="listBoxDashboardItem1" Weight="28.651685393258429" />
+      <LayoutItem DashboardItem="gridDashboardItem1" Weight="171.34831460674155" />
+    </LayoutGroup>
+  </LayoutTree>
+</Dashboard>

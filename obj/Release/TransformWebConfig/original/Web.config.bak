@@ -1,0 +1,349 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  For more information on how to configure your ASP.NET application, please visit
+  http://go.microsoft.com/fwlink/?LinkId=169433
+  -->
+<configuration>
+  <configSections>
+    <sectionGroup name="devExpress">
+      <section name="themes" type="DevExpress.Web.ThemesConfigurationSection, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" requirePermission="false" />
+      <section name="compression" type="DevExpress.Web.CompressionConfigurationSection, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" requirePermission="false" />
+      <section name="settings" type="DevExpress.Web.SettingsConfigurationSection, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" requirePermission="false" />
+      <section name="errors" type="DevExpress.Web.ErrorsConfigurationSection, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" requirePermission="false" />
+      <section name="resources" type="DevExpress.Web.ResourcesConfigurationSection, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" requirePermission="false" />
+    </sectionGroup>
+    <section name="entityFramework" type="System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection, EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" requirePermission="false" />
+  </configSections>
+  <connectionStrings>
+    <add name="BI_PAYMENT_166" providerName="Oracle.ManagedDataAccess.Client" connectionString="DATA SOURCE=172.15.0.166:1521/DBSVR166; user id=BI_PAYMENT; password=BI_PAYMENT166" />
+    <add name="VIMS_SUBPORT2" providerName="Oracle.ManagedDataAccess.Client" connectionString="User Id=VIMS_SUBPORT2;Password=VIMS_SUBPORT2$;Data Source=172.15.0.154:1521/DBSVR154" />
+    <add name="EXCHANGE_RATE" connectionString="DATA SOURCE=172.15.0.22:1521/BIVAIS;PASSWORD=bivims_appdbmain;USER ID=bivimsdb" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_DERO_RMF_CONN" providerName="Oracle.ManagedDataAccess.Client" connectionString="DATA SOURCE=172.31.2.40:1521/CONSOS.IMMIGRATION.GOV.PH;PASSWORD=BI_DISSAPPDBA$;USER ID=BI_DISSDBA" />
+    <add name="VAIS2TEST" connectionString="DATA SOURCE=172.15.0.153:1521/ORCL;PASSWORD=BI_VAIS_2$;USER ID=BI_VAIS_2" providerName="oracle.manageddataaccess.client" />
+    <add name="TRAVEL_CONN_CQ" connectionString="User Id=TRAVELDB_DR;Password=TRAVELDB_DR$;Data Source=172.31.2.40:1521/CONSOS.IMMIGRATION.GOV.PH" providerName="Oracle.DataAccess.Client" />
+    <add name="DERO_CONN_CQ" connectionString="DATA SOURCE=172.15.0.163:1521/orcl; user id=bi_dissdba; password=bi_dissdba$;" providerName="Oracle.DataAccess.Client" />
+    <add name="TRAVEL_IMG_CQ" connectionString="User Id=TRAVELDB_DR;Password=TRAVELDB_DR$;Data Source=172.31.2.40:1521/CONSOS.IMMIGRATION.GOV.PH" providerName="Oracle.DataAccess.Client" />
+    <add name="VIMS_CONN_CQ" connectionString="DATA SOURCE=172.15.0.166:1521/DBSVR166; user id=BI_PAYMENT; password=BI_PAYMENT166;" providerName="Oracle.DataAccess.Client" />
+    <add name="CQSS_IMAGE_OracleDataAccessClient" connectionString="Data Source=172.15.0.55:1521/dbsvrimage;User ID=imagedba;Password=image_appdba55$;" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="ANNUALREPORT_PRINTING" connectionString="XpoProvider=ODPManaged;Data Source=172.31.2.40:1521/PRODS.IMMIGRATION.GOV.PH;user id=BI_VAIS_2; password=BI_VAIS_2$;" />
+    <add name="Annrep_mastercq_OracleDataAccessClient" connectionString="DATA SOURCE=172.15.0.47:1521/dbsvr47;PASSWORD=Annrep_mastercq$;USER ID=Annrep_mastercq" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="VISAEXT_CONN" connectionString="DATA SOURCE=172.31.2.40:1521/PRODS.IMMIGRATION.GOV.PH;PASSWORD=BI_ESERVICES$;USER ID=BI_ESERVICES" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BIVAIS_DBA_OracleDataAccessClient" connectionString="DATA SOURCE=172.15.0.22:1521/BIVAIS;PASSWORD=bivims_appdbadminmain;USER ID=BIVIMSDBA" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="DRVS_OracleDataAccessClient" connectionString="Data Source=172.15.0.238:1521/dbsvr238;User ID=RMSS;Password=RMSS_INDICES;" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="CQSS_TRAVEL_OracleDataAccessClient" connectionString="User Id=TRAVELDB_DR;Password=TRAVELDB_DR$;Data Source=172.31.2.40:1521/CONSOS.IMMIGRATION.GOV.PH" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="CQSS_DERO_OracleDataAccessClient" connectionString="DATA SOURCE=172.15.0.163:1521/orcl; user id=bi_dissdba; password=bi_dissdba$;" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="RMF_CONN_CQ" connectionString="DATA SOURCE=172.15.0.163:1521/orcl; user id=bi_dissdba; password=bi_dissdba$;" providerName="Oracle.DataAccess.Client" />
+    <add name="DRVS_OracleDataAccessClient_RECORDS" connectionString="Data Source=172.15.0.238:1521/dbsvr238;User ID=RMS_REGISTRATION_REC;Password=RMS_REGISTRATION_REC$;" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_STATS_TRAVEL" connectionString="User Id=TRAVELDB_DR;Password=TRAVELDB_DR$;Data Source=172.31.2.40:1521/CONSOS.IMMIGRATION.GOV.PH" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_STATS_PERSONNEL" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_ASIS$;USER ID=BI_ASIS" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="CMAR_SRC" connectionString="data source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;password=BI_MISD_PMS$;persist security info=true;user id=BI_MISD_PMS" providerName="Oracle.ManagedDataAccess.Client" />
+    <!-- <add name="_ELearningConnection_Local" connectionString="Data Source=172.15.0.162:1521/orcl;User ID=BI_ASIS;Password=BI_ASIS$" -->
+    <!-- providerName="System.Data.OracleClient"/> -->
+    <add name="_ELearningConnection_Local" connectionString="Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;User ID=BI_ASIS;Password=BI_ASIS$" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="ELearningReportString" connectionString="XpoProvider=Oracle;Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;user id=BI_ASIS; password=BI_ASIS$;" />
+    <add name="BI_EXAM_CONN" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;USER ID=BI_EXAM;PASSWORD=BI_EXAM$;" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_EXAM_XPO" connectionString="XpoProvider=ODPManaged;Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;user id=BI_EXAM; password=BI_EXAM$;" />
+    <add name="BI_TVS_OracleDataAccessClient" connectionString="DATA SOURCE=172.15.0.22:1521/BIVAIS;PASSWORD=bivims_appdbmain;USER ID=BIVIMSDB" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_DRS_OracleDataAccessClient" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_DRS$;USER ID=BI_DRS" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="CASH_NEW_OracleDataAccessClient" connectionString="DATA SOURCE=172.15.0.47:1521/dbsvr47;PASSWORD=VIMS_PAYMENT47;USER ID=VIMS_PAYMENT" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="CCS_MAIN_OracleDataAccessClient" connectionString="DATA SOURCE=172.15.0.18:1521/dbmainSVR;PASSWORD=CCSDB$;USER ID=CCSDB" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BIVAIS_CONSO_OracleDataAccessClient" connectionString="DATA SOURCE=172.15.0.47:1521/dbsvr47;PASSWORD=vims_payment47;USER ID=vims_payment" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="ICARDDB26_OracleDataAccessClient" connectionString="DATA SOURCE=172.15.0.26:1521/DBSVR26;PASSWORD=ICARDDB2$;USER ID=ICARDDB2" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_APPLIC_OracleDataAccessClient" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_APPLIC$;USER ID=BI_APPLIC" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BIVAIS_OracleDataAccessClient" connectionString="DATA SOURCE=172.15.0.22:1521/BIVAIS;PASSWORD=bivims_appdbmain;USER ID=BIVIMSDB" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="CCS_TRAVEL_OracleDataAccessClient" connectionString="DATA SOURCE=172.15.0.18:1521/dbmainSVR;PASSWORD=CCSDB$;USER ID=CCSDB" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="ICARDDB_OracleDataAccessClient" connectionString="DATA SOURCE=172.15.0.160:1521/dbsvr160;PASSWORD=icarddb$;USER ID=icarddb" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_VAIS_MAINTENANCE" connectionString="DATA SOURCE=172.15.0.27:1521/dbmainsvr27;PASSWORD=BIVIMS_SUBPORT_ID27$;USER ID=BIVIMS_SUBPORT_ID" providerName="System.Data.OracleClient" />
+    <add name="BIVAIS_TEST_OracleDataAccessClient" connectionString="DATA SOURCE=172.15.0.22:1521/BIVAIS;PASSWORD=bivims_appdbmain;USER ID=BIVIMSDB" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BIVAIS_DBLINK_OracleDataAccessClient" connectionString="DATA SOURCE=172.15.0.160:1521/dbsvr160;PASSWORD=vimsmaintenancedb$;USER ID=vimsmaintenancedb" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="CCS_GRATIS_OracleDataAccessClient" connectionString="DATA SOURCE=172.15.0.18:1521/dbmainSVR;PASSWORD=CCSDB20$;USER ID=CCSDB" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_Student" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=STUDENTDBA$;USER ID=STUDENTDBA" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_VAIS" connectionString="DATA SOURCE=172.16.90.12:1521/qch;PASSWORD=vims_adminpass01;USER ID=vimsdb" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_MSRS_OracleDataAccessClient" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_MSRS$;USER ID=BI_MSRS" providerName="Oracle.ManagedDataAccess.Client" />
+    <!--  <add name="CASH_COLLECTION_OracleDataAccessClient" connectionString="DATA SOURCE=172.15.0.165:1521/dbmainsvr134;PASSWORD=prog_appdb$;USER ID=progdb"
+      providerName="Oracle.ManagedDataAccess.Client"/>-->
+    <add name="ARPConnectionString" connectionString="Data Source=172.15.0.169\SQLEXPRESS;Initial Catalog=ARP;User ID=rdumisd;Password=rdumisd" providerName="System.Data.SqlClient" />
+    <add name="EMU_INVENTORY_OracleDataAccessClient" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=EMU_INVENTORY125;USER ID=EMU_INVENTORY" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_RIMS_OracleDataAccessClient" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_RIMS$;USER ID=BI_RIMS" providerName="System.Data.OracleClient" />
+    <add name="BI_SYSTEM_OracleDataAccessClient" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_SYSTEM$;USER ID=BI_SYSTEM" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_ASIS_OracleDataAccessClient" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_ASIS$;USER ID=BI_ASIS" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_DG_OracleDataAccessClient" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_DG$;USER ID=BI_DG" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_PORTAL_OracleDataAccessClient" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_PORTAL$;USER ID=BI_PORTAL" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_OJAS_OracleDataAccessClient" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_OJAS$;USER ID=BI_OJAS" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_SYSTEM_SystemDataOracleClient" connectionString="Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;User ID=BI_SYSTEM;Password=BI_SYSTEM$;Unicode=True" providerName="System.Data.OracleClient" />
+    <add name="BI_ASIS_SystemDataOracleClient" connectionString="Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;User ID=BI_ASIS;Password=BI_ASIS$;Unicode=True" providerName="System.Data.OracleClient" />
+    <add name="BI_OJAS_SystemDataOracleClient" connectionString="Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;User ID=BI_OJAS;Password=BI_OJAS$;Unicode=True" providerName="System.Data.OracleClient" />
+    <add name="BI_QMS_OracleDataAccessClient" connectionString="Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;User ID=BI_QMS;Password=BI_QMS$;" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_ASIS_XTRAREPORT" connectionString="XpoProvider=Oracle;Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;user id=BI_ASIS; password=BI_ASIS$;" />
+    <add name="BI_OJAS_XTRAREPORT" connectionString="XpoProvider=ODPManaged;Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;user id=BI_OJAS; password=BI_OJAS$;" />
+    <add name="BI_CCIS_OracleDataAccessClient" connectionString="Data Source=172.15.0.162:1521/ORCL;User ID=CCSDB;Password=CCSDB$;" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="172.15.0.162:1521/ORCL_Connection" connectionString="XpoProvider=Oracle;Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;user id=BI_SYSTEM; password=BI_SYSTEM$;" />
+    <add name="service_rec_report" connectionString="XpoProvider=Oracle;Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;user id=BI_ASIS; password=BI_ASIS$;" />
+    <add name="sample_connection" connectionString="{0};PASSWORD={1};USER ID={2}" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_MISD_PMS" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_MISD_PMS$;USER ID=BI_MISD_PMS" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_MISD_PMS_XTRAREPORT" connectionString="XpoProvider=Oracle;Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;user id=BI_MISD_PMS; password=BI_MISD_PMS$;" />
+    <add name="BI_ARP_CONN" connectionString="DATA SOURCE=172.15.0.181:1521/ORCL;PASSWORD=BI_ARP$;USER ID=BI_ARP" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="CQ_LOGS_CON" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=CQ_LOGS$;USER ID=CQ_LOGS" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_STRATPLAN" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_SPO$;USER ID=BI_SPO" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_ESERVICES_OracleDataAccessClient" connectionString="DATA SOURCE=172.31.2.40:1521/PRODS.IMMIGRATION.GOV.PH;PASSWORD=BI_ESERVICES$;USER ID=BI_ESERVICES" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_eServices" connectionString="data source=172.31.2.40:1521/PRODS.IMMIGRATION.GOV.PH;password=BI_ESERVICES$;persist security info=true;user id=BI_ESERVICES" providerName="oracle.manageddataaccess.client" />
+    <add name="BI_IMS" connectionString="data source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;password=BI_IMS$;persist security info=true;user id=BI_IMS" providerName="oracle.manageddataaccess.client" />
+    <add name="BI_OAS" connectionString="DATA SOURCE=172.31.2.40:1521/PRODS.IMMIGRATION.GOV.PH;PASSWORD=BI_ESERVICES$;USER ID=BI_ESERVICES" providerName="oracle.manageddataaccess.client" />
+    <add name="BI_AU" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_AU$;PERSIST SECURITY INFO=True;USER ID=BI_AU" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="ECC_PRINTING" connectionString="Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;User ID=BI_VAIS_2;Password=BI_VAIS_2$" providerName="System.Data.OracleClient" />
+    <add name="ECC_PRINTING_REPORT" connectionString="XpoProvider=Oracle;Data Source=DATA SOURCE=172.15.0.162:1521/ORCL;user id=BI_ARP; password=BI_ARP$;" />
+    <add name="BI_ARPv2" connectionString="DATA SOURCE=172.15.0.162:1521/ORCL;PASSWORD=BI_ARP$;USER ID=BI_ARP" providerName="System.Data.OracleClient" />
+    <add name="ECC_PRINTING_ARP" connectionString="XpoProvider=Oracle;Data Source=172.15.0.162:1521/ORCL;user id=BI_ARP; password=BI_ARP$;" />
+    <add name="ECC_PRINTINGLIVE" connectionString="XpoProvider=Oracle;Data Source=172.15.0.162:1521/ORCL;user id=BI_ARP; password=BI_ARP$;" />
+    <add name="BI_VAIS_2_OracleDataAccessClient" connectionString="DATA SOURCE=172.31.2.40:1521/PRODS.IMMIGRATION.GOV.PH;PASSWORD=BI_VAIS_2$;USER ID=BI_VAIS_2" providerName="oracle.manageddataaccess.client" />
+    <add name="ECC_OPS_REPORT" connectionString="XpoProvider=Oracle;Data Source=172.15.0.162:1521/ORCL;user id=BI_VAIS_2; password=BI_VAIS_2$;" />
+    <add name="BI_OLDVIMS_OracleDataAccessClient" connectionString="DATA SOURCE=172.15.0.22:1521/bivais;PASSWORD=bivims_appdbmain;USER ID=bivimsdb" providerName="System.Data.OracleClient" />
+    <add name="BI_INDEX" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_INDEX$;USER ID=BI_INDEX" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_INDEX_REPORT" connectionString="XpoProvider=ODPManaged;Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;user id=BI_INDEX; password=BI_INDEX$;" />
+    <add name="BI_ASIS_REPORT" connectionString="XpoProvider=ODPManaged;Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;user id=BI_ASIS; password=BI_ASIS$;" />
+    <!-- <add name="BI_BSI_DB" connectionString="DATA SOURCE=172.31.2.12:1521/PROD.IMMIGRATION.GOV.PH;PASSWORD=BIBSI_DB$;USER ID=BIBSI_DB" providerName="Oracle.ManagedDataAccess.Client"/> -->
+    <add name="BI_BSI_DB" connectionString="DATA SOURCE=172.31.2.40:1521/PRODS.IMMIGRATION.GOV.PH;PASSWORD=BIBSI_DB$;USER ID=BIBSI_DB" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_BSIReporting" connectionString="XpoProvider=ODPManaged;Data Source=172.31.2.40:1521/PRODS.IMMIGRATION.GOV.PH;user id=BIBSI_DB; password=BIBSI_DB$;" />
+    <add name="BI_VIMS" connectionString="DATA SOURCE=172.15.0.22:1521/bivais;PASSWORD=bivims_appdbmain;USER ID=bivimsdb" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="172.15.0.125:1521/ORCL_Connection 1" connectionString="XpoProvider=ODPManaged;Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;user id=BI_ASIS; password=BI_ASIS$;" />
+    <add name="BI_ASIS_XTRAREPORT1" connectionString="XpoProvider=ODPManaged;Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;user id=BI_ASIS; password=BI_ASIS$;" />
+    <add name="Capstone_pierre" connectionString="XpoProvider=ODPManaged;Data Source=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;user id=BI_ASIS; password=BI_ASIS$;" />
+    <add name="CASH_NEW_REPORT" connectionString="XpoProvider=ODPManaged;Data Source=172.15.0.47:1521/dbsvr47;user id=VIMS_PAYMENT; password=VIMS_PAYMENT47;" />
+    <add name="BI_VAIS_2" connectionString="DATA SOURCE=172.31.2.40:1521/PRODS.IMMIGRATION.GOV.PH;PASSWORD=BI_VAIS_2$;PERSIST SECURITY INFO=True;USER ID=BI_VAIS_2" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_OAS_REPORTING" connectionString="XpoProvider=ODPManaged;DATA SOURCE=172.31.2.40:1521/PRODS.IMMIGRATION.GOV.PH;PASSWORD=BI_ESERVICES$;USER ID=BI_ESERVICES" />
+    <add name="BI_OJAS_DB" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_OJAS$;PERSIST SECURITY INFO=True;USER ID=BI_OJAS" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_PAPS" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_SPO$;USER ID=BI_SPO" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BIOCAPTURING" connectionString="DATA SOURCE=172.15.0.153:1521/ORCL;PASSWORD=BI_VAIS_2$;PERSIST SECURITY INFO=True;USER ID=BI_VAIS_2" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_VAIS_2_153" connectionString="DATA SOURCE=172.15.0.153:1521/ORCL;PASSWORD=BI_VAIS_2$;USER ID=BI_VAIS_2" providerName="System.Data.OracleClient" />
+    <!--Connections for TRAVEL STATS-->
+    <add name="TRAVEL_STATS_LOGS" connectionString="data source=172.15.0.153/ORCL;password=BI_VAIS_2$;persist security info=true;user id=BI_VAIS_2" providerName="Oracle.ManagedDataAccess.Client" />
+    <!--SOURCE-->
+    <add name="SOURCE" connectionString="data source=172.16.3.12:1521/DRDAUDBSVRREPLIC;password=TRAVEL_INQ$;persist security info=true;user id=TRAVEL_INQ" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="BI_DERO_BATCH" connectionString="DATA SOURCE=172.31.2.40:1521/CONSOS.IMMIGRATION.GOV.PH;PASSWORD=BI_DISSDB$;USER ID=BI_DISSDB" providerName="oracle.manageddataaccess.client" />
+    <add name="BI_VAIS_2_OracleDataAccessClient_22" connectionString="DATA SOURCE=172.31.2.22:1521/DEROPROD;PASSWORD=BI_VAIS_2$;USER ID=BI_VAIS_2" providerName="oracle.manageddataaccess.client" />
+    <add name="BI_OLDVIMS_OracleDataAccessClient_test" connectionString="DATA SOURCE=172.15.0.153:1521/ORCL;PASSWORD=BI_VAIS_2$;USER ID=BI_VAIS_2" providerName="System.Data.OracleClient" />
+    <add name="BI_VAIS_2_OracleDataAccessClient_ECC" connectionString="DATA SOURCE=172.15.0.153:1521/ORCL;PASSWORD=BI_VAIS_2$;USER ID=BI_VAIS_2" providerName="System.Data.OracleClient" />
+    <add name="BI_ESERVICES_OracleDataAccessClient_ECC" connectionString="DATA SOURCE=172.15.0.153:1521/ORCL;PASSWORD=BI_ESERVICES$;USER ID=BI_ESERVICES" providerName="System.Data.OracleClient" />
+    <add name="FEEDBACK_prod" connectionString="DATA SOURCE=172.31.2.40:1521/PRODS.IMMIGRATION.GOV.PH;PASSWORD=BI_ESERVICES$;USER ID=BI_ESERVICES" providerName="oracle.manageddataaccess.client" />
+    <add name="BI_ECC_A_PRINTING" connectionString="XpoProvider=ODPManaged;Data Source=172.15.0.181:1521/ORCL;user id=BI_ARP; password=BI_ARP$;" />
+    <add name="BI_DMS" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_DMS$;USER ID=BI_DMS" providerName="Oracle.ManagedDataAccess.Client" />
+    <add name="CONN_INTEL_DIV" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=INTEL_DIV$;USER ID=INTEL_DIV" providerName="Oracle.ManagedDataAccess.Client" />
+
+    <add name="CONN_EXPATS" connectionString="DATA SOURCE=172.31.2.40:1521/BIPRTALS.IMMIGRATION.GOV.PH;PASSWORD=BI_ARP$;USER ID=BI_ARP" providerName="Oracle.ManagedDataAccess.Client" />
+
+    <add name="STUD_TEST" connectionString="DATA SOURCE=172.15.0.153:1521/ORCL;PASSWORD=BI_VAIS_2$;USER ID=BI_VAIS_2" providerName="Oracle.ManagedDataAccess.Client" />
+  </connectionStrings>
+  <!--
+    For a description of web.config changes see http://go.microsoft.com/fwlink/?LinkId=235367.
+
+    The following attributes can be set on the <httpRuntime> tag.
+      <system.Web>
+        <httpRuntime targetFramework="4.7.2" />
+      </system.Web>
+  -->
+  <system.serviceModel>
+    <bindings>
+      <basicHttpBinding>
+        <binding name="nominalsSoap" closeTimeout="00:01:00" openTimeout="00:01:00" receiveTimeout="00:10:00" sendTimeout="00:01:00" allowCookies="false" hostNameComparisonMode="StrongWildcard" maxBufferPoolSize="524288" maxBufferSize="1000000" maxReceivedMessageSize="1000000" proxyAddress="http://10.4.153.2:808" textEncoding="utf-8" transferMode="Buffered" useDefaultWebProxy="false" messageEncoding="Text">
+          <readerQuotas maxDepth="32" maxStringContentLength="8192" maxArrayLength="16384" maxBytesPerRead="4096" maxNameTableCharCount="16384" />
+          <security mode="None">
+            <transport clientCredentialType="None" proxyCredentialType="None" realm="" />
+            <message clientCredentialType="UserName" algorithmSuite="Default" />
+          </security>
+        </binding>
+        <binding name="NOMTDSoap" closeTimeout="00:01:00" openTimeout="00:01:00" receiveTimeout="00:10:00" sendTimeout="00:01:00" allowCookies="false" bypassProxyOnLocal="false" hostNameComparisonMode="StrongWildcard" maxBufferPoolSize="524288" maxBufferSize="1000000" maxReceivedMessageSize="1000000" proxyAddress="http://10.4.153.2:808" textEncoding="utf-8" transferMode="Buffered" useDefaultWebProxy="false" messageEncoding="Text">
+          <readerQuotas maxDepth="32" maxStringContentLength="8192" maxArrayLength="16384" maxBytesPerRead="4096" maxNameTableCharCount="16384" />
+          <security mode="None">
+            <transport clientCredentialType="None" proxyCredentialType="None" realm="" />
+            <message clientCredentialType="UserName" algorithmSuite="Default" />
+          </security>
+        </binding>
+      </basicHttpBinding>
+    </bindings>
+    <client>
+      <endpoint address="http://10.1.1.42:248/p2/find/Nominal/1.2/BC/nominals.asmx" binding="basicHttpBinding" bindingConfiguration="nominalsSoap" contract="WSNominals.nominalsSoap" name="nominalsSoap" />
+      <endpoint address="http://10.1.1.42:248/WSP/1.1/bc/tdawnsltd.asmx" binding="basicHttpBinding" bindingConfiguration="NOMTDSoap" contract="WSTDAWNSLTD.NOMTDSoap" name="NOMTDSoap" />
+    </client>
+  </system.serviceModel>
+  <system.web>
+    <compilation targetFramework="4.8" debug="true">
+      <assemblies>
+        <add assembly="DevExpress.Data.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+        <add assembly="DevExpress.Web.ASPxThemes.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+        <add assembly="DevExpress.RichEdit.v21.1.Core, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+        <add assembly="DevExpress.Printing.v21.1.Core, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+        <add assembly="DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+        <add assembly="DevExpress.XtraReports.v21.1.Web, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.XtraReports.v21.1.Web.WebForms, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.XtraReports.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.DataAccess.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.XtraCharts.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Charts.v21.1.Core, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Web.Resources.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.PivotGrid.v21.1.Core, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Sparkline.v21.1.Core, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.XtraGauges.v21.1.Core, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Web.Bootstrap.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Dashboard.v21.1.Web, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Dashboard.v21.1.Core, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Office.v21.1.Core, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Xpo.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Pdf.v21.1.Core, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Dashboard.v21.1.Web, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Dashboard.v21.1.Web.WebForms, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Dashboard.v21.1.Web.WebForms, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Dashboard.v21.1.Core, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Data.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.DataAccess.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Office.v21.1.Core, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Printing.v21.1.Core, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Charts.v21.1.Core, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Xpo.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.RichEdit.v21.1.Core, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Web.ASPxSpreadsheet.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="DevExpress.Spreadsheet.v21.1.Core, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+        <add assembly="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=B77A5C561934E089" />
+        <add assembly="System.Design, Version=4.0.0.0, Culture=neutral, PublicKeyToken=B03F5F7F11D50A3A" />
+        <add assembly="DevExpress.Web.ASPxPivotGrid.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=B88D1754D700E49A" />
+      </assemblies>
+    </compilation>
+    <authentication mode="None" />
+    <profile>
+      <providers>
+        <clear />
+        <add name="AspNetSqlProfileProvider" type="System.Web.Profile.SqlProfileProvider" connectionStringName="ApplicationServices" applicationName="/" />
+      </providers>
+    </profile>
+    <roleManager enabled="false">
+      <providers>
+        <clear />
+        <add name="AspNetSqlRoleProvider" type="System.Web.Security.SqlRoleProvider" connectionStringName="ApplicationServices" applicationName="/" />
+        <add name="AspNetWindowsTokenRoleProvider" type="System.Web.Security.WindowsTokenRoleProvider" applicationName="/" />
+      </providers>
+    </roleManager>
+    <httpHandlers>
+      <add type="DevExpress.Web.ASPxUploadProgressHttpHandler, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" verb="GET,POST" path="ASPxUploadProgressHandlerPage.ashx" validate="false" />
+      <add type="DevExpress.Web.ASPxHttpHandlerModule, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" verb="GET,POST" path="DX.ashx" validate="false" />
+      <add validate="false" verb="GET,POST" path="DXXRDV.axd" type="DevExpress.Web.ASPxHttpHandlerModule, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+      <add validate="false" verb="GET,POST" path="DXXRD.axd" type="DevExpress.Web.ASPxHttpHandlerModule, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+      <add validate="false" verb="GET,POST" path="DXQB.axd" type="DevExpress.Web.ASPxHttpHandlerModule, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    </httpHandlers>
+    <httpModules>
+      <add type="DevExpress.Web.ASPxHttpHandlerModule, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" name="ASPxHttpHandlerModule" />
+    </httpModules>
+    <globalization culture="" uiCulture="" />
+    <httpRuntime maxRequestLength="409600" requestValidationMode="4.0" executionTimeout="1200" targetFramework="4.5" />
+    <pages validateRequest="true" clientIDMode="AutoID">
+      <controls>
+        <add tagPrefix="dx" namespace="DevExpress.Web" assembly="DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+      </controls>
+    </pages>
+  </system.web>
+  <system.webServer>
+    <httpErrors errorMode="Custom">
+      <remove statusCode="401" subStatusCode="-1" />
+      <remove statusCode="403" subStatusCode="-1" />
+      <remove statusCode="404" subStatusCode="-1" />
+      <remove statusCode="500" subStatusCode="-1" />
+      <error statusCode="401" path="/error/401.html" responseMode="ExecuteURL" />
+      <error statusCode="403" path="/error/403.html" responseMode="ExecuteURL" />
+      <error statusCode="404" path="/error/404.html" responseMode="ExecuteURL" />
+      <error statusCode="500" path="/error/500.html" responseMode="ExecuteURL" />
+    </httpErrors>
+    <modules runAllManagedModulesForAllRequests="true">
+      <add type="DevExpress.Web.ASPxHttpHandlerModule, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" name="ASPxHttpHandlerModule" />
+    </modules>
+    <handlers>
+      <add type="DevExpress.Web.ASPxUploadProgressHttpHandler, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" verb="GET,POST" path="ASPxUploadProgressHandlerPage.ashx" name="ASPxUploadProgressHandler" preCondition="integratedMode" />
+      <add type="DevExpress.Web.ASPxHttpHandlerModule, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" verb="GET,POST" path="DX.ashx" name="ASPxHttpHandlerModule" preCondition="integratedMode" />
+      <add name="ASPxWebDocumentViewerHandlerModule" preCondition="integratedMode" verb="GET,POST" path="DXXRDV.axd" type="DevExpress.Web.ASPxHttpHandlerModule, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+      <add name="ASPxReportDesignerHandlerModule" preCondition="integratedMode" verb="GET,POST" path="DXXRD.axd" type="DevExpress.Web.ASPxHttpHandlerModule, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+      <add name="ASPxQueryBuilderDesignerHandlerModule" preCondition="integratedMode" verb="GET,POST" path="DXQB.axd" type="DevExpress.Web.ASPxHttpHandlerModule, DevExpress.Web.v21.1, Version=21.1.11.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+      <remove name="ExtensionlessUrlHandler-Integrated-4.0" />
+      <remove name="OPTIONSVerbHandler" />
+      <remove name="TRACEVerbHandler" />
+      <add name="ExtensionlessUrlHandler-Integrated-4.0" path="*." verb="*" type="System.Web.Handlers.TransferRequestHandler" preCondition="integratedMode,runtimeVersionv4.0" />
+    </handlers>
+    <validation validateIntegratedModeConfiguration="false" />
+    <security>
+      <requestFiltering>
+        <requestLimits maxAllowedContentLength="30000000" />
+      </requestFiltering>
+    </security>
+    <staticContent>
+      <remove fileExtension=".woff" />
+      <remove fileExtension=".woff2" />
+      <mimeMap fileExtension=".woff" mimeType="application/font-woff" />
+      <mimeMap fileExtension=".woff2" mimeType="application/font-woff2" />
+    </staticContent>
+  </system.webServer>
+  <devExpress>
+    <!-- ... -->
+    <resources>
+      <add type="ThirdParty" />
+      <add type="DevExtreme" />
+    </resources>
+    <themes enableThemesAssembly="true" styleSheetTheme="" theme="MaterialCompact" customThemeAssemblies="" baseColor="#2196F3" font="" />
+    <compression enableHtmlCompression="false" enableCallbackCompression="true" enableResourceCompression="true" enableResourceMerging="true" />
+    <settings accessibilityCompliant="false" doctypeMode="Html5" rightToLeft="false" embedRequiredClientLibraries="true" checkReferencesToExternalScripts="true" ieCompatibilityVersion="edge" protectControlState="true" bootstrapMode="Bootstrap3" />
+    <errors callbackErrorRedirectUrl="" />
+  </devExpress>
+  <appSettings>
+    <add key="vs:EnableBrowserLink" value="false" />
+    <add key="BI_SYSTEM_CENTRAL_URI" value="http://172.15.0.120:7771/" />
+    <add key="SYSTEM_CENTRAL_URL" value="http://172.31.1.100/BISYSTEMCENTRAL/" />
+    <add key="APPOINTMENT_SLIP_PDF_PASSWORD" value="3$3rv1c3$" />
+  </appSettings>
+  <system.data>
+    <DbProviderFactories>
+      <remove invariant="Oracle.ManagedDataAccess.Client" />
+      <add name="ODP.NET, Managed Driver" invariant="Oracle.ManagedDataAccess.Client" description="Oracle Data Provider for .NET, Managed Driver" type="Oracle.ManagedDataAccess.Client.OracleClientFactory, Oracle.ManagedDataAccess, Version=4.122.1.0, Culture=neutral, PublicKeyToken=89b483f429c47342" />
+    </DbProviderFactories>
+  </system.data>
+  <entityFramework>
+    <defaultConnectionFactory type="System.Data.Entity.Infrastructure.LocalDbConnectionFactory, EntityFramework">
+      <parameters>
+        <parameter value="v13.0" />
+      </parameters>
+    </defaultConnectionFactory>
+    <providers>
+      <provider invariantName="System.Data.SqlClient" type="System.Data.Entity.SqlServer.SqlProviderServices, EntityFramework.SqlServer" />
+      <provider invariantName="Oracle.ManagedDataAccess.Client" type="Oracle.ManagedDataAccess.EntityFramework.EFOracleProviderServices, Oracle.ManagedDataAccess.EntityFramework, Version=6.122.1.0, Culture=neutral, PublicKeyToken=89b483f429c47342" />
+    </providers>
+  </entityFramework>
+  <location path="WebResource.axd">
+    <system.web>
+      <authorization>
+        <allow users="*" />
+      </authorization>
+    </system.web>
+  </location>
+  <runtime>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <dependentAssembly>
+        <assemblyIdentity name="BouncyCastle.Crypto" publicKeyToken="0e99375e54769942" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-1.9.0.0" newVersion="1.9.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Newtonsoft.Json" publicKeyToken="30ad4fe6b2a6aeed" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-12.0.0.0" newVersion="12.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="NPOI" publicKeyToken="0df73ec7942b34e1" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-2.3.0.0" newVersion="2.3.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="NPOI.OOXML" publicKeyToken="0df73ec7942b34e1" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-2.3.0.0" newVersion="2.3.0.0" />
+      </dependentAssembly>
+    </assemblyBinding>
+  </runtime>
+  <system.codedom>
+    <compilers>
+      <compiler extension=".cs" language="c#;cs;csharp" warningLevel="4" compilerOptions="/langversion:7.3 /nowarn:1659;1699;1701;612;618" type="Microsoft.CodeDom.Providers.DotNetCompilerPlatform.CSharpCodeProvider, Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=3.6.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" />
+      <compiler extension=".vb" language="vb;vbs;visualbasic;vbscript" warningLevel="4" compilerOptions="/langversion:default /nowarn:41008,40000,40008 /define:_MYTYPE=\&quot;Web\&quot; /optionInfer+" type="Microsoft.CodeDom.Providers.DotNetCompilerPlatform.VBCodeProvider, Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=3.6.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" />
+    </compilers>
+  </system.codedom>
+</configuration>
+<!--ProjectGuid: D3046FEF-4021-4676-9BB0-8612283BBDB8-->

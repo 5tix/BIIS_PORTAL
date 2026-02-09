@@ -1,0 +1,52 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterRoot.Master" AutoEventWireup="true" CodeBehind="ImageSlider.aspx.cs" Inherits="BIIS_PORTAL.cqss.DRVSS.ImageSlider" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="contentplaceholder_MasterRoot_Head" runat="server">
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="contentplaceholder_MasterRoot_Content" runat="server">
+    <div style="width: 980px" class="center-block">
+                         <dx:ASPxLabel runat="server" Font-Size="50px" Font-Bold="true" ID="reference_no"></dx:ASPxLabel>
+        <div class="col-md-8">
+          
+            <div class="pull-right">
+                
+
+                <dx:ASPxButton ID="btn_back" ClientInstanceName="btn_back" AutoPostBack="false" runat="server" Text="&#xf060; Back">
+                    <ClientSideEvents Click="function (s,e) { window.close(); }" />
+                </dx:ASPxButton>
+
+                  <dx:ASPxButton ID="btn_print" ClientInstanceName="btn_print" AutoPostBack="false" runat="server" Text=" Print Image">
+                      <ClientSideEvents Click="function (s,e) { cb_print.PerformCallback(); }" />
+                  </dx:ASPxButton>
+
+               <dx:ASPxButton ID="btn_download" ClientInstanceName="btn_download" AutoPostBack="false" ClientVisible="false" runat="server" Text="&#xf019; Download Image"></dx:ASPxButton>
+
+               <dx:ASPxButton ID="btn_search" ClientInstanceName="btn_search" AutoPostBack="false" ClientVisible="false" runat="server" Text="&#xf002; Search">
+
+               </dx:ASPxButton>
+
+               <dx:ASPxCallback runat="server" ID="cb_print" ClientInstanceName="cb_print" OnCallback="cb_print_Callback" >
+                   <ClientSideEvents EndCallback="function (s, e) {  window.open('print.aspx','_blank')  }" />
+               </dx:ASPxCallback>
+             </div>
+        </div>
+    </div>
+        <dx:Aspxformlayout runat="server" width="100%">
+        <Items>
+            <dx:LayoutGroup  Caption="" HorizontalAlign="Center">
+                <Items>
+                    <dx:LayoutItem Caption="">
+                        <LayoutItemNestedControlCollection>
+                            <dx:LayoutItemNestedControlContainer runat="server">
+                                        <dx:ASPxImageSlider ID="imageSliderDero" runat="server" ClientInstanceName="imageSliderDero" Width="921" Height="800px">
+                                            <SettingsImageArea ImageSizeMode="ActualSizeOrFit" ShowItemText="False" ItemTextVisibility="None" AnimationType="Fade" NavigationDirection="Horizontal"></SettingsImageArea>
+                                            <SettingsNavigationBar Position="Right" PagingMode="Page" ThumbnailsNavigationButtonPosition="Outside"></SettingsNavigationBar>
+                                            <SettingsBehavior AllowMouseWheel="true" />
+                                        </dx:ASPxImageSlider>
+                                </dx:LayoutItemNestedControlContainer>
+                            </LayoutItemNestedControlCollection>
+                        </dx:LayoutItem>
+                    </Items>
+                </dx:LayoutGroup>
+            </Items>
+        </dx:Aspxformlayout>
+</asp:Content>

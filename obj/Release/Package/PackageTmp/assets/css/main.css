@@ -1,0 +1,111 @@
+/* FONTS */
+
+@font-face {
+    font-family: 'Abel';
+    src: url('../fonts/abel.ttf');
+}
+
+@font-face {
+    font-family: 'TisaSans';
+    src: url('../fonts/TisaSans.ttf');
+}
+
+@font-face {
+    font-family: 'Oswald';
+    src: url('../fonts/Oswald.ttf');
+}
+
+/* ---------------------------------- */
+
+/* TOP NAV */
+
+.logo-image {
+    height: 62px;
+    width: 62px;
+    background-image: url(../images/bi-logo.png);
+    background-repeat: no-repeat;
+    display: inline;
+}
+
+/* ---------------------------------- */
+
+/* BODY AND CONTROLS */
+
+/* force font */
+* {
+    font-family: Abel, FontAwesome !important;
+}
+
+/* background image */
+body {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    background-color: #fcfcfc;
+    background-image: url(../images/ph-seal.png);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position-x: right;
+    background-position-y: 90%;
+}
+
+/* fixed footer */
+main {
+    flex: 1 0 auto;
+}
+
+/* transparent gridview */
+.dxgvControl_MaterialCompact, .dxgvDisabled_MaterialCompact {
+    background-color: transparent;
+}
+
+.dxgvTable_MaterialCompact {
+    background-color: transparent;
+}
+
+.dxgvPagerBottomPanel_MaterialCompact {
+    background-color: transparent;
+}
+
+.dxm-horizontal.dxm-autoWidth > ul > li, .dxm-horizontal.dxm-noWrap > ul > li {
+    vertical-align: middle;
+}
+
+/* remove link underline */
+a.dxbButton_MaterialCompact:hover {
+    text-decoration: none;
+}
+
+/* remove input underline */
+input:not([type]):focus:not([readonly]), input[type=text]:focus:not([readonly]), input[type=password]:focus:not([readonly]), input[type=email]:focus:not([readonly]), input[type=url]:focus:not([readonly]), input[type=time]:focus:not([readonly]), input[type=date]:focus:not([readonly]), input[type=datetime]:focus:not([readonly]), input[type=datetime-local]:focus:not([readonly]), input[type=tel]:focus:not([readonly]), input[type=number]:focus:not([readonly]), input[type=search]:focus:not([readonly]), textarea.materialize-textarea:focus:not([readonly]) {
+    border-bottom: 0 solid transparent;
+    box-shadow: 0 0 0 0 transparent;
+}
+
+/* fix validation alignment */
+td, th {
+    padding: 0;
+}
+
+/* fix date gridview range filter padding */
+.dxpcLite_MaterialCompact .dxpc-content, .dxdpLite_MaterialCompact .dxpc-content {
+    padding: 5px 20px 0 0 !important;
+}
+
+/* fix gridview toolbar dropdown */
+.dxmLite_MaterialCompact .dxctToolbar_MaterialCompact.dxm-horizontal.dxmtb .dxm-image-l .dxm-subMenu.dxm-noImage .dxm-content, .dxmLite_MaterialCompact .dxctToolbar_MaterialCompact.dxm-horizontal.dxmtb .dxm-image-r .dxm-subMenu.dxm-noImage .dxm-content, .dxmLite_MaterialCompact .dxctToolbar_MaterialCompact.dxm-horizontal.dxmtb .dxm-image-l.dxm-noImages .dxm-item .dxm-content, .dxmLite_MaterialCompact .dxctToolbar_MaterialCompact.dxm-horizontal.dxmtb .dxm-image-r.dxm-noImages .dxm-item .dxm-content, .dxmLite_MaterialCompact .dxctToolbar_MaterialCompact.dxm-horizontal.dxmtb .dxm-image-l .dxm-noImage .dxm-content, .dxmLite_MaterialCompact .dxctToolbar_MaterialCompact.dxm-horizontal.dxmtb .dxm-image-r .dxm-noImage .dxm-content {
+    padding: 20px;
+    font-size: 20px;
+}
+
+/* ---------------------------------- */
+
+/* LEFT NAVIGATION */
+
+.side-nav {
+    overflow-y: visible;
+}
+
+.side-nav li > a { 
+    height: 100%;
+}

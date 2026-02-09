@@ -1,0 +1,1 @@
+<%@ Application Codebehind="Global.asax.cs" Inherits="BIIS_PORTAL.Global_asax" Language="C#" %>

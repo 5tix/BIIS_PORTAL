@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="urn:interpol:ws:find:nominal" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="urn:interpol:ws:find:nominal" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Test</wsdl:documentation>
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="urn:interpol:ws:find:nominal">
+      <s:element name="GetNoticePDFFile">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PathToNotice" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetNoticePDFFileResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetNoticePDFFileResult" type="tns:Answer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Answer">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="resultCode" type="tns:Result" />
+          <s:element minOccurs="1" maxOccurs="1" name="resultOtherCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="requestId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="referenceInCountry" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="data" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="xmlData">
+            <s:complexType mixed="true">
+              <s:sequence>
+                <s:any />
+              </s:sequence>
+            </s:complexType>
+          </s:element>
+          <s:element minOccurs="0" maxOccurs="1" name="binaryFile" type="tns:ArrayOfFile" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="Result">
+        <s:restriction base="s:string">
+          <s:enumeration value="NO_ERROR" />
+          <s:enumeration value="NO_ANSWER" />
+          <s:enumeration value="INVALID_SEARCH_ERROR" />
+          <s:enumeration value="UNEXPECTED_ERROR" />
+          <s:enumeration value="TOO_MANY_ANSWERS" />
+          <s:enumeration value="ACCESS_DENIED" />
+          <s:enumeration value="OTHER_ERROR_CODE" />
+          <s:enumeration value="TIME_OUT" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfFile">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="File" nillable="true" type="tns:File" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="File">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="type" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="fileName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="binData" type="s:base64Binary" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="UserInformation" type="tns:UserInformation" />
+      <s:complexType name="UserInformation">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ShortUserInformation">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ReferenceInCountry" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ShortUserInformation">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+        </s:sequence>
+        <s:anyAttribute />
+      </s:complexType>
+      <s:element name="Notice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ControlNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NoticeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NoticeResult" type="tns:Answer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NoticesMovements">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="StartIndex" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NoticesMovementsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NoticesMovementsResult" type="tns:Answer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFingerprint">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NominalItemId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFingerprintResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetFingerprintResult" type="tns:Answer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ImageFile">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NominalItemId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ImagePath" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ImageFileResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ImageFileResult" type="tns:Answer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AllImageFile">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NominalItemId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AllImageFileResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AllImageFileResult" type="tns:Answer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Search">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Forename" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AgeMin" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AgeMax" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DateOfBirth" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Identity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EntityId" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="NbRecord" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchResult" type="tns:Answer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrativeToken" type="tns:AdministrativeToken" />
+      <s:complexType name="AdministrativeToken">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="EnquiriesReference" type="s:string" />
+        </s:sequence>
+        <s:anyAttribute />
+      </s:complexType>
+      <s:element name="SearchEx">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Forename" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AgeMin" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AgeMax" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DateOfBirth" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Identity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EntityId" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="NbRecord" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="Rankthreshold" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchExResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchExResult" type="tns:Answer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Details">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NominalSearchItemId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DetailsResult" type="tns:Answer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UsernameToken" type="tns:UsernameToken" />
+      <s:complexType name="UsernameToken">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+        </s:sequence>
+        <s:attribute name="Version" type="s:string" />
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetNoticePDFFileSoapIn">
+    <wsdl:part name="parameters" element="tns:GetNoticePDFFile" />
+  </wsdl:message>
+  <wsdl:message name="GetNoticePDFFileSoapOut">
+    <wsdl:part name="parameters" element="tns:GetNoticePDFFileResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetNoticePDFFileUserInformation">
+    <wsdl:part name="UserInformation" element="tns:UserInformation" />
+  </wsdl:message>
+  <wsdl:message name="NoticeSoapIn">
+    <wsdl:part name="parameters" element="tns:Notice" />
+  </wsdl:message>
+  <wsdl:message name="NoticeSoapOut">
+    <wsdl:part name="parameters" element="tns:NoticeResponse" />
+  </wsdl:message>
+  <wsdl:message name="NoticeUserInformation">
+    <wsdl:part name="UserInformation" element="tns:UserInformation" />
+  </wsdl:message>
+  <wsdl:message name="NoticesMovementsSoapIn">
+    <wsdl:part name="parameters" element="tns:NoticesMovements" />
+  </wsdl:message>
+  <wsdl:message name="NoticesMovementsSoapOut">
+    <wsdl:part name="parameters" element="tns:NoticesMovementsResponse" />
+  </wsdl:message>
+  <wsdl:message name="NoticesMovementsUserInformation">
+    <wsdl:part name="UserInformation" element="tns:UserInformation" />
+  </wsdl:message>
+  <wsdl:message name="GetFingerprintSoapIn">
+    <wsdl:part name="parameters" element="tns:GetFingerprint" />
+  </wsdl:message>
+  <wsdl:message name="GetFingerprintSoapOut">
+    <wsdl:part name="parameters" element="tns:GetFingerprintResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetFingerprintUserInformation">
+    <wsdl:part name="UserInformation" element="tns:UserInformation" />
+  </wsdl:message>
+  <wsdl:message name="ImageFileSoapIn">
+    <wsdl:part name="parameters" element="tns:ImageFile" />
+  </wsdl:message>
+  <wsdl:message name="ImageFileSoapOut">
+    <wsdl:part name="parameters" element="tns:ImageFileResponse" />
+  </wsdl:message>
+  <wsdl:message name="ImageFileUserInformation">
+    <wsdl:part name="UserInformation" element="tns:UserInformation" />
+  </wsdl:message>
+  <wsdl:message name="AllImageFileSoapIn">
+    <wsdl:part name="parameters" element="tns:AllImageFile" />
+  </wsdl:message>
+  <wsdl:message name="AllImageFileSoapOut">
+    <wsdl:part name="parameters" element="tns:AllImageFileResponse" />
+  </wsdl:message>
+  <wsdl:message name="AllImageFileUserInformation">
+    <wsdl:part name="UserInformation" element="tns:UserInformation" />
+  </wsdl:message>
+  <wsdl:message name="SearchSoapIn">
+    <wsdl:part name="parameters" element="tns:Search" />
+  </wsdl:message>
+  <wsdl:message name="SearchSoapOut">
+    <wsdl:part name="parameters" element="tns:SearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="SearchAdministrativeToken">
+    <wsdl:part name="AdministrativeToken" element="tns:AdministrativeToken" />
+  </wsdl:message>
+  <wsdl:message name="SearchUserInformation">
+    <wsdl:part name="UserInformation" element="tns:UserInformation" />
+  </wsdl:message>
+  <wsdl:message name="SearchExSoapIn">
+    <wsdl:part name="parameters" element="tns:SearchEx" />
+  </wsdl:message>
+  <wsdl:message name="SearchExSoapOut">
+    <wsdl:part name="parameters" element="tns:SearchExResponse" />
+  </wsdl:message>
+  <wsdl:message name="SearchExAdministrativeToken">
+    <wsdl:part name="AdministrativeToken" element="tns:AdministrativeToken" />
+  </wsdl:message>
+  <wsdl:message name="SearchExUserInformation">
+    <wsdl:part name="UserInformation" element="tns:UserInformation" />
+  </wsdl:message>
+  <wsdl:message name="DetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:Details" />
+  </wsdl:message>
+  <wsdl:message name="DetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:DetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="DetailsAdministrativeToken">
+    <wsdl:part name="AdministrativeToken" element="tns:AdministrativeToken" />
+  </wsdl:message>
+  <wsdl:message name="DetailsUserInformation">
+    <wsdl:part name="UserInformation" element="tns:UserInformation" />
+  </wsdl:message>
+  <wsdl:message name="SecurityUsernameToken">
+    <wsdl:part name="UsernameToken" element="tns:UsernameToken" />
+  </wsdl:message>
+  <wsdl:portType name="nominalsSoap">
+    <wsdl:operation name="GetNoticePDFFile">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get Notice PDF file file for an entity</wsdl:documentation>
+      <wsdl:input message="tns:GetNoticePDFFileSoapIn" />
+      <wsdl:output message="tns:GetNoticePDFFileSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Notice">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Search a nominal on the basis of a notice control number</wsdl:documentation>
+      <wsdl:input message="tns:NoticeSoapIn" />
+      <wsdl:output message="tns:NoticeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NoticesMovements">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return a list of notices movements</wsdl:documentation>
+      <wsdl:input message="tns:NoticesMovementsSoapIn" />
+      <wsdl:output message="tns:NoticesMovementsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFingerprint">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get NIST file for an entity</wsdl:documentation>
+      <wsdl:input message="tns:GetFingerprintSoapIn" />
+      <wsdl:output message="tns:GetFingerprintSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ImageFile">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return image file from a relative path</wsdl:documentation>
+      <wsdl:input message="tns:ImageFileSoapIn" />
+      <wsdl:output message="tns:ImageFileSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AllImageFile">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return all images files from an entity id</wsdl:documentation>
+      <wsdl:input message="tns:AllImageFileSoapIn" />
+      <wsdl:output message="tns:AllImageFileSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Search">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Search a nominal on a the basis of one or more criteria</wsdl:documentation>
+      <wsdl:input message="tns:SearchSoapIn" />
+      <wsdl:output message="tns:SearchSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchEx">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Search a nominal on a the basis of one or more criteria with ranking threshold</wsdl:documentation>
+      <wsdl:input message="tns:SearchExSoapIn" />
+      <wsdl:output message="tns:SearchExSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Details">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return details for a nominal from his entity id</wsdl:documentation>
+      <wsdl:input message="tns:DetailsSoapIn" />
+      <wsdl:output message="tns:DetailsSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="nominalsSoap" type="tns:nominalsSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetNoticePDFFile">
+      <soap:operation soapAction="urn:interpol:ws:find:nominal/GetNoticePDFFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetNoticePDFFileUserInformation" part="UserInformation" use="literal" />
+        <soap:header message="tns:SecurityUsernameToken" part="UsernameToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Notice">
+      <soap:operation soapAction="urn:interpol:ws:find:nominal/Notice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:NoticeUserInformation" part="UserInformation" use="literal" />
+        <soap:header message="tns:SecurityUsernameToken" part="UsernameToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NoticesMovements">
+      <soap:operation soapAction="urn:interpol:ws:find:nominal/NoticesMovements" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:NoticesMovementsUserInformation" part="UserInformation" use="literal" />
+        <soap:header message="tns:SecurityUsernameToken" part="UsernameToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFingerprint">
+      <soap:operation soapAction="urn:interpol:ws:find:nominal/GetFingerprint" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetFingerprintUserInformation" part="UserInformation" use="literal" />
+        <soap:header message="tns:SecurityUsernameToken" part="UsernameToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ImageFile">
+      <soap:operation soapAction="urn:interpol:ws:find:nominal/ImageFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ImageFileUserInformation" part="UserInformation" use="literal" />
+        <soap:header message="tns:SecurityUsernameToken" part="UsernameToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AllImageFile">
+      <soap:operation soapAction="urn:interpol:ws:find:nominal/AllImageFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:AllImageFileUserInformation" part="UserInformation" use="literal" />
+        <soap:header message="tns:SecurityUsernameToken" part="UsernameToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Search">
+      <soap:operation soapAction="urn:interpol:ws:find:nominal/Search" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SearchAdministrativeToken" part="AdministrativeToken" use="literal" />
+        <soap:header message="tns:SearchUserInformation" part="UserInformation" use="literal" />
+        <soap:header message="tns:SecurityUsernameToken" part="UsernameToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchEx">
+      <soap:operation soapAction="urn:interpol:ws:find:nominal/SearchEx" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SearchExAdministrativeToken" part="AdministrativeToken" use="literal" />
+        <soap:header message="tns:SearchExUserInformation" part="UserInformation" use="literal" />
+        <soap:header message="tns:SecurityUsernameToken" part="UsernameToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Details">
+      <soap:operation soapAction="urn:interpol:ws:find:nominal/Details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:DetailsAdministrativeToken" part="AdministrativeToken" use="literal" />
+        <soap:header message="tns:DetailsUserInformation" part="UserInformation" use="literal" />
+        <soap:header message="tns:SecurityUsernameToken" part="UsernameToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="nominals">
+    <wsdl:port name="nominalsSoap" binding="tns:nominalsSoap">
+      <soap:address location="http://10.1.1.42:248/p2/find/Nominal/1.2/BC/nominals.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

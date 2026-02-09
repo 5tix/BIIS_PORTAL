@@ -1,0 +1,680 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataBaseObjectModel xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="f7dfea1c-9bcb-4e81-8102-e4ed2d0520c1" dbName="localhost:1521/XE" connectionInfo="77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxEZXZFeHByZXNzWHBvR2VuZXJhdG9yU2V0dGluZ3MgeG1sbnM6eHNpPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYS1pbnN0YW5jZSIgeG1sbnM6eHNkPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYSIgcHJvdmlkZXJLZXk9Ik9EUE1hbmFnZWQiPg0KICA8cGFyYW1ldGVyPg0KICAgIDxDb25uZWN0aW9uUGFnZVNldHRpbmdzSXRlbSBuYW1lPSJzZXJ2ZXIiIHZhbHVlPSJsb2NhbGhvc3Q6MTUyMS9YRSIgLz4NCiAgICA8Q29ubmVjdGlvblBhZ2VTZXR0aW5nc0l0ZW0gbmFtZT0iZGF0YWJhc2UiIHZhbHVlPSIiIC8+DQogICAgPENvbm5lY3Rpb25QYWdlU2V0dGluZ3NJdGVtIG5hbWU9InVzZXJpZCIgdmFsdWU9IkRJTVMiIC8+DQogICAgPENvbm5lY3Rpb25QYWdlU2V0dGluZ3NJdGVtIG5hbWU9InBhc3N3b3JkIiB2YWx1ZT0iRElNUyQiIC8+DQogICAgPENvbm5lY3Rpb25QYWdlU2V0dGluZ3NJdGVtIG5hbWU9InJlYWQgb25seSIgdmFsdWU9IjEiIC8+DQogICAgPENvbm5lY3Rpb25QYWdlU2V0dGluZ3NJdGVtIG5hbWU9ImdlbmVyYXRlQ29ubmVjdGlvbkhlbHBlciIgdmFsdWU9InRydWUiIC8+DQogIDwvcGFyYW1ldGVyPg0KPC9EZXZFeHByZXNzWHBvR2VuZXJhdG9yU2V0dGluZ3M+" namespace="BI_EXAM.Models" connectionString="XpoProvider=ODPManaged;Data Source=localhost:1521/XE;user id=DIMS; password=DIMS$;" dataBaseShemaInfo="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" generateConnectionHelper="true" generateStoredProcedures="false" fieldNameCase="Unchanged" generateDefaultConstructors="false" useNameOf="true" generateJsonSerializationContractResolver="false" generateServiceCollectionExtensions="false" lastModifiedInVersion="20.1.6.0" name="localhost:1521/XE" xmlns="http://schemas.microsoft.com/dsltools/ORMDataModel">
+  <classes>
+    <dataBaseObjectModelHasClasses Id="beca2639-fec2-4418-8570-e803987c05ff">
+      <xpObject Id="342a966c-ed55-4a82-bd64-0607fae1765c" name="EXAM_EXAMINATION" baseClass="XPCustomObject" userFileName="EXAM_EXAMINATION" designerFileName="EXAM_EXAMINATION.Designer" className="EXAM_EXAMINATION" virtualBaseClass="XPCustomObject" virtualName="EXAM_EXAMINATION">
+        <fields>
+          <generalXpObjectHasFields Id="e789172c-6855-4133-927d-cae154a0d665">
+            <field Id="d40580c9-73d2-414e-aa33-1a8a8c1ab13f" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c7257dc1-5f10-4c10-8215-99efe8cc0675">
+            <field Id="31829bec-50dd-4713-b394-b87d71cc846f" name="COURSE_ID" columnType="Char" displayName="Course" virtualColumnType="EXAM_COURSE" logicalType="EXAM_COURSE" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="6fc9cb75-5bf3-40b8-9d90-985b714a7e82">
+            <field Id="a1d72197-0e0a-47f4-8f91-b42a47e54b48" name="EXAM_NAME" displayName="Name" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0b0ed745-c3d4-4681-8f8e-7129cca9f0ac">
+            <field Id="31222a63-160d-42cb-8de1-9e31fe9a0e0e" name="EXAM_DESC" displayName="Desc" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d93c1488-9b98-4098-acfc-633f2dded0bd">
+            <field Id="39e61647-7321-4935-af7c-5ff856099a79" name="EXAM_DATE" columnType="DateTime" displayName="Date" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ace948cf-d5c6-48be-a0c3-a2fb78b3e7fa">
+            <field Id="90f8f471-f4fc-4eb5-9a61-d012a29fc2ac" name="PASSING_RATE" columnType="Decimal" displayName="Passing %" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d656f4ac-b86f-42cc-ac96-a1b55246ff0d">
+            <field Id="3c0095c5-702f-4f88-9266-757d0b9f20ea" name="MIN_SCORE" columnType="Decimal" displayName="Min. Score" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="06c3e51b-7446-485c-ae1b-2aeffdf8cf8a">
+            <field Id="40812910-8990-4129-8066-0becd32f7627" name="STATUS" displayName="Status" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="798dd249-a103-42f2-b84f-04a01cad3c63">
+            <field Id="662a80c0-fe01-4aac-bd7b-c35c6282c059" name="SCHED_TIME_START" columnType="DateTime" displayName="Time Start" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d30a0207-1476-41ec-ab98-f188f76d3d8a">
+            <field Id="6b1039fa-5c28-427f-b943-d400839ee6ba" name="SCHED_TIME_END" columnType="DateTime" displayName="Time End" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="97a22c32-4a53-47be-b059-c860c17434e8">
+            <field Id="8ce61b5d-3d5d-462a-a279-f2e9aa8ad40b" name="EXAM_LOCATION" displayName="Location" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="4fb619dd-d4ac-4227-85db-cc2975e529bb">
+            <field Id="c977844f-f6d8-467a-9f85-432af8031d96" name="ADMINISTERED_BY" displayName="Administered By" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="24b75d52-07e9-47c1-91a6-87885f595a83">
+            <field Id="60eb1606-93da-4cff-87e5-8340ff8cb9d8" name="REMARKS" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="acdbcd5a-12f1-486c-9d91-9be330e732db">
+            <field Id="26563bdd-e63f-42c0-9345-9e4af0dc345b" name="UP_BY_USER_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0651473e-c309-4999-950f-6fde2193255a">
+            <field Id="6ff0e3d1-2972-4394-8ec0-014414af3463" name="UP_BY_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c0983db1-18f3-42c0-b7ca-13c887965072">
+            <field Id="edadab09-0578-4ff6-82cd-4ba9a1f1fac0" name="DATE_CREATED" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+        <saTargets>
+          <simpleAssociation Id="c1e7d415-d049-445a-9d76-c06f056a1f50" sourceCollectionName="GROUP_QUESTIONs" name="GROUP_QUESTIONReferencesEXAMINATION" targetFieldName="EXAM_ID">
+            <xpObjectMoniker Id="629d7832-7e49-48d2-b70f-4d6870e6004c" />
+          </simpleAssociation>
+          <simpleAssociation Id="78a46ea0-3efc-4ab3-978d-2ba9bc601bef" sourceCollectionName="EXAMINEEs" name="EXAMINEEReferencesEXAMINATION" targetFieldName="EXAM_ID">
+            <xpObjectMoniker Id="13e7ca3c-d8b4-4272-9fc9-7c73a5f03190" />
+          </simpleAssociation>
+          <simpleAssociation Id="f195de8e-26d8-47cb-9c2c-2059bcf5f4c9" sourceCollectionName="EXAM_ACTUAL_RESULTSs" name="EXAM_RESULTSReferencesEXAM_EXAMINATION" targetFieldName="EXAM_ID">
+            <xpObjectMoniker Id="44533668-a06d-4271-a978-507e09853543" />
+          </simpleAssociation>
+        </saTargets>
+        <collectionFields>
+          <xpObjectHasCollectionFields Id="7a5df17f-10f0-47d8-9084-f28f1c12a8c0">
+            <collectionField Id="92dfadf6-a9a3-42e4-b924-bb6f77a74226" name="GROUP_QUESTIONs" />
+          </xpObjectHasCollectionFields>
+          <xpObjectHasCollectionFields Id="9c1b0140-7354-4570-a6ad-0d92045ddc81">
+            <collectionField Id="4a05f479-9f01-4e7d-a36a-26cf276b7e8b" name="EXAMINEEs" />
+          </xpObjectHasCollectionFields>
+          <xpObjectHasCollectionFields Id="a183f5be-eead-4cd4-800c-eaa3615ad6a4">
+            <collectionField Id="f649908a-738b-49df-8839-7b69275ceaf4" name="EXAM_ACTUAL_RESULTSs" />
+          </xpObjectHasCollectionFields>
+        </collectionFields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="ac2d69fd-7db1-41c8-b12f-1c426d3a8d07">
+      <xpObject Id="866a93cd-3305-40de-aa1a-aee52d426e99" name="EXAM_MC_QUESTIONS" baseClass="XPCustomObject" userFileName="EXAM_MC_QUESTIONS" designerFileName="EXAM_MC_QUESTIONS.Designer" className="EXAM_MC_QUESTIONS" virtualBaseClass="XPCustomObject" virtualName="EXAM_MC_QUESTIONS">
+        <fields>
+          <generalXpObjectHasFields Id="fea5eefc-0b88-4891-8773-a6977844c14f">
+            <field Id="db7ece28-9c6b-43ad-acee-3bed1f264e5a" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d131dca8-e6ea-4606-bb24-d33c27a81dfe">
+            <field Id="c595caa6-2a87-47c9-ba5f-d6c20ac81166" name="GROUP_QUESTION_ID" displayName="Group" virtualColumnType="EXAM_Q_GROUP" logicalType="EXAM_Q_GROUP" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a4dc39d9-a3ca-4075-a074-ccb06891aee6">
+            <field Id="76ffc9d9-9f34-456d-a16b-46130793e56b" name="CATEGORY_ID" displayName="Category" virtualColumnType="EXAM_Q_CATEGORY" logicalType="EXAM_Q_CATEGORY" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="30a4aae8-f119-4caf-9b22-6e3f992667bb">
+            <field Id="ae56951e-e94a-40ea-ae5c-ac51ee5096fe" name="QUESTION_ID" virtualColumnType="EXAM_M_MC_QUESTIONS" logicalType="EXAM_M_MC_QUESTIONS" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f8e6da67-d13e-4cec-a1d6-cc2ea26fa798">
+            <field Id="ab150158-7d30-4c55-9d50-05fc5eab97a4" name="QUESTION_W" displayName="Question" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d44304b5-7cbd-490a-9b9a-b60f427bb954">
+            <field Id="d132ecd2-828e-47b5-8dbf-4e19b47649e6" name="QUESTION_IMAGE" columnType="ByteArray" displayName="Image" virtualColumnType="ByteArray" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="6070855a-9271-43af-8fbe-b1cec91ba88a">
+            <field Id="82772875-1a9c-4254-b6bb-46c661394a01" name="QUESTION_DESC" displayName="Instructions" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ee52d6ac-063b-4d63-b7be-3d9cc70dba7c">
+            <field Id="b2069fe7-3e41-466d-9406-de968e5b3d04" name="ANSWER_ID" displayName="Answer" virtualColumnType="EXAM_MC_ANSWERS" logicalType="EXAM_MC_ANSWERS" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="9dc9b8c3-6047-4824-9765-ae8063881378">
+            <field Id="1d43f695-c3f7-47d3-b17d-b967539e6fa5" name="SORT_ORDER" columnType="Decimal" displayName="Order" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e0f30545-586f-4a6b-977b-1f79a7179630">
+            <field Id="f743140b-e0f0-4ddc-b21d-91a53a7cd31c" name="UP_BY_USER_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="29d6d3c9-633c-48d1-9785-03d481e5ce23">
+            <field Id="e810889e-8738-491a-a7bd-13097d3ba39c" name="UP_BY_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="91500cda-c27a-4972-8816-5370dc6446d6">
+            <field Id="ca597cb8-7e80-4040-a5ce-9b981245de78" name="DATE_CREATED" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+        <saTargets>
+          <simpleAssociation Id="8202113a-f07b-4461-a670-d519ce50280b" sourceCollectionName="MC_ANSWERs" name="MC_ANSWERReferencesMC_QUESTIONS" targetFieldName="QUESTION_ID">
+            <xpObjectMoniker Id="3a012dd2-16b8-4ae9-95b5-bcb79c5dfd45" />
+          </simpleAssociation>
+        </saTargets>
+        <collectionFields>
+          <xpObjectHasCollectionFields Id="a110751a-16f1-4c36-bbaf-bd5084d8c4ba">
+            <collectionField Id="147fab88-7ef1-4208-9526-05f0db00b713" name="MC_ANSWERs" />
+          </xpObjectHasCollectionFields>
+        </collectionFields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="f3ec65b0-646f-40b7-a51b-51ae589352d4">
+      <xpObject Id="629d7832-7e49-48d2-b70f-4d6870e6004c" name="EXAM_Q_GROUP" baseClass="XPCustomObject" userFileName="EXAM_Q_GROUP" designerFileName="EXAM_Q_GROUP.Designer" className="EXAM_Q_GROUP" virtualBaseClass="XPCustomObject" virtualName="EXAM_Q_GROUP">
+        <fields>
+          <generalXpObjectHasFields Id="7b0180e1-175f-4276-aaa9-582cb10c6616">
+            <field Id="f3f5d45e-abc6-4601-83d7-1c9c5e640d26" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c5f28d1b-821e-4c11-8bf1-3d5d668994fc">
+            <field Id="f8efc016-5796-4ed8-bda8-88f228ae7295" name="EXAM_ID" virtualColumnType="EXAM_EXAMINATION" logicalType="EXAM_EXAMINATION" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e325ac96-2e24-4c01-b43f-738e7efbe0d6">
+            <field Id="a5973428-2785-4bf9-ac0e-ef542ad79128" name="GROUP_NAME" displayName="Exam Type Name/Title" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="76ead642-e010-4d1d-909c-2461c33f24e4">
+            <field Id="cb5f4ccf-7c75-49a6-ab3b-babff86755e9" name="GROUP_DESC" displayName="Instructions" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="65f8f32d-57a8-477b-9baa-363ecf891de8">
+            <field Id="461fe2b7-8bf6-436a-9968-7564c1953021" name="GROUP_TYPE" displayName="Exam Type" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="fae35072-6484-4f5f-9f98-f22a6ddd47d7">
+            <field Id="d551a89d-f7b6-4556-a5b8-ae462c3ae56b" name="SORT_ORDER" columnType="Decimal" displayName="Order" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e9545027-3734-4590-bf75-73d6b78e685c">
+            <field Id="a8e09381-87cb-4f5a-ac36-729ff8ee7c9a" name="UP_BY_USER_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="9b60b8b9-6766-40ad-8f16-bd5d53b54926">
+            <field Id="b7e32da6-dcc7-4b0c-a8e1-276cb4cb9069" name="UP_BY_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ea8340a3-cf1a-4acb-b173-9d7d8bfd8c7c">
+            <field Id="dc9e9183-a993-4f57-b797-062c55b3abe0" name="DATE_CREATED" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+        <saTargets>
+          <simpleAssociation Id="f41e5199-2346-414e-94a9-f9b78e3e4b44" sourceCollectionName="EXAM_MC_QUESTIONSs" name="QUESTIONAIREReferencesGROUP_QUESTION" targetFieldName="GROUP_QUESTION_ID">
+            <xpObjectMoniker Id="866a93cd-3305-40de-aa1a-aee52d426e99" />
+          </simpleAssociation>
+          <simpleAssociation Id="b4230203-7a15-412d-870d-4bff8133a03e" sourceCollectionName="EXAM_EXACT_QUESTIONSs" name="EXAM_EXACT_QUESTIONSReferencesEXAM_Q_GROUP" targetFieldName="GROUP_QUESTION_ID">
+            <xpObjectMoniker Id="040f4d49-cbaf-451f-b4ec-b051291fd65a" />
+          </simpleAssociation>
+          <simpleAssociation Id="366b283c-c49e-47a8-927e-aa0cec6e2ea9" sourceCollectionName="EXAM_ESSAY_QUESTIONSs" name="EXAM_ESSAY_QUESTIONSReferencesEXAM_Q_GROUP" targetFieldName="GROUP_QUESTION_ID">
+            <xpObjectMoniker Id="75a32f9c-3a79-423b-881d-d10e3ed1a77d" />
+          </simpleAssociation>
+        </saTargets>
+        <collectionFields>
+          <xpObjectHasCollectionFields Id="69a194ee-c116-466b-8aad-4f0788e85853">
+            <collectionField Id="0ee123e5-6f69-4f05-be60-28216091c5ac" name="EXAM_MC_QUESTIONSs" />
+          </xpObjectHasCollectionFields>
+          <xpObjectHasCollectionFields Id="f133845e-ec29-41a1-9911-8cce1d8fd2e6">
+            <collectionField Id="f5e36991-4991-44a4-b27c-a4ce106c780e" name="EXAM_EXACT_QUESTIONSs" />
+          </xpObjectHasCollectionFields>
+          <xpObjectHasCollectionFields Id="4bd3100c-df3f-4e86-a165-7c072e67b757">
+            <collectionField Id="b8f4f2aa-1565-4865-84e9-4baa43b9bfdb" name="EXAM_ESSAY_QUESTIONSs" />
+          </xpObjectHasCollectionFields>
+        </collectionFields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="7ba17c72-461e-4782-baa9-177e0a168584">
+      <xpObject Id="356dae3e-2611-41cf-8329-a6d8ff745213" name="EXAM_ACTUAL_Q" baseClass="XPCustomObject" userFileName="EXAM_ACTUAL_Q" designerFileName="EXAM_ACTUAL_Q.Designer" className="EXAM_ACTUAL_Q" virtualBaseClass="XPCustomObject" virtualName="EXAM_ACTUAL_Q">
+        <fields>
+          <generalXpObjectHasFields Id="de6df577-5c44-4b82-944e-4e4a87063d23">
+            <field Id="851c5489-aa46-4dc7-b06c-8874f3544580" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="6dc2fb0d-7a17-48ef-9049-d2350bdfa4af">
+            <field Id="5852be39-b01f-40ee-9a2e-117e2dfaf18a" name="EXAM_ID" virtualColumnType="EXAM_EXAMINATION" logicalType="EXAM_EXAMINATION" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e296d1e8-23e0-4e04-9f34-4592b8b8f633">
+            <field Id="54679905-114b-43fd-b430-3e092fa92d59" name="EMP_ID" displayName="Examinee" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="79a57124-c428-4147-9001-2a29340ca511">
+            <field Id="acd86d40-1137-401e-aea4-f2e847cd135c" name="GROUP_ID_ACTUAL" virtualColumnType="EXAM_ACTUAL_GROUP" logicalType="EXAM_ACTUAL_GROUP" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ee499f19-bfd4-4126-89eb-9865f8882b9d">
+            <field Id="f28909ce-cf73-41ff-a7f9-eb21a0f9a362" name="QUESTION_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="3b0c472e-ec98-4c97-a8e9-cdbd45a1e4d0">
+            <field Id="d34a0579-aded-4419-b775-8d74dbde99b0" name="POSITION" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="26b086e4-62f8-4a2d-a258-95fc98bf922a">
+            <field Id="a22a5548-1df1-4276-948d-f9be49abe8b6" name="UP_BY_USER_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="57157f65-2f79-4bee-b742-a22f12db6b6b">
+            <field Id="ef003445-f19c-4ed8-abde-ae2acb1fba5c" name="UP_BY_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f65c5dcd-f0e0-44e9-8951-2c0f61c73df6">
+            <field Id="b9c704e9-34f1-4898-8822-d7c02b34e23b" name="DATE_CREATED" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+        <saTargets>
+          <simpleAssociation Id="a1e559cc-4121-43a0-aab7-23a8721ba69c" sourceCollectionName="EXAM_ACTUAL_ANSs" name="EXAM_ACTUAL_ANSReferencesEXAM_Q_ARR_ACTUAL" targetFieldName="QUESTION_ID_ACTUAL">
+            <xpObjectMoniker Id="c3eae357-8e38-4f3a-8883-f5a9b878e65a" />
+          </simpleAssociation>
+        </saTargets>
+        <collectionFields>
+          <xpObjectHasCollectionFields Id="527d4fb1-5a12-483f-b56f-729a8ab29779">
+            <collectionField Id="b1fa9766-2955-49d3-8038-1997dcd156eb" name="EXAM_ACTUAL_ANSs" />
+          </xpObjectHasCollectionFields>
+        </collectionFields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="7a2b349f-ef57-4fe8-bfc2-06d076b9da0f">
+      <xpObject Id="44533668-a06d-4271-a978-507e09853543" name="EXAM_ACTUAL_RESULTS" baseClass="XPCustomObject" userFileName="EXAM_ACTUAL_RESULTS" designerFileName="EXAM_ACTUAL_RESULTS.Designer" className="EXAM_ACTUAL_RESULTS" virtualBaseClass="XPCustomObject" virtualName="EXAM_ACTUAL_RESULTS">
+        <fields>
+          <generalXpObjectHasFields Id="212a87f2-8cbd-47c5-b906-9ce6e6595dee">
+            <field Id="2e56ee8d-552c-4620-9711-638f49299d43" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="4ce14e6c-c189-4364-9b42-2fe7ebe4de44">
+            <field Id="9e60fe90-2f8b-4fc2-93df-ab0fe69c342e" name="EXAM_ID" columnType="Guid" virtualColumnType="EXAM_EXAMINATION" logicalType="EXAM_EXAMINATION" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="166e54e9-d2c2-4515-86ed-6dbe0edba0df">
+            <field Id="40c4147e-e607-48d7-ac59-9314843d6c5f" name="EMP_ID" displayName="Examinee" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="738a26bf-aa5d-4dd2-9923-dc041a6acdbc">
+            <field Id="13e7b42f-a3c4-469a-bdad-52c385edecac" name="STATUS" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="b5d395c2-5b35-4269-a7e7-13a58155c536">
+            <field Id="4a129ee5-7ee1-4a86-ba60-798732d8d63b" name="REMARKS" displayName="Remarks" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="faf478e8-4a38-456e-a4ea-85d78e8f59a7">
+            <field Id="e9e0b620-8137-4dd2-972b-dbcb442b5e77" name="ELAPSED_DATE" columnType="DateTime" displayName="Elapsed" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="1c659248-7dd5-4f40-940f-9aea808d60dc">
+            <field Id="6290e618-4f61-4d77-8576-712b7a104917" name="TAKE_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="070a7cd5-96c6-4377-a501-d38320e0f593">
+            <field Id="628bdff7-25ff-4f5f-aecd-941fac854986" name="UP_BY_USER_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a36a4ce8-24cf-46af-85d9-7b09ba1a4669">
+            <field Id="43cdf6f5-024b-4f9d-98f2-fc313e2619e7" name="UP_BY_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ffbd19f3-861d-4527-9e80-5e2a16f620f7">
+            <field Id="7a370fa9-db97-431b-9a26-dafe6ecb59aa" name="DATE_CREATED" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="d2a9020f-a7e7-47aa-ac5d-5f3716724752">
+      <xpObject Id="57f47c94-edb8-4763-8bbf-15dc38edabec" name="EXAM_Q_CATEGORY" baseClass="XPCustomObject" userFileName="EXAM_Q_CATEGORY" designerFileName="EXAM_Q_CATEGORY.Designer" className="EXAM_Q_CATEGORY" virtualBaseClass="XPCustomObject" virtualName="EXAM_Q_CATEGORY">
+        <fields>
+          <generalXpObjectHasFields Id="82b88700-587d-45ab-96e2-ca524132db7e">
+            <field Id="75262611-c99d-4700-8d21-f1b8896ad5cd" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a94a1e74-0093-42c4-8b66-27393d460649">
+            <field Id="23c9d368-7634-45d4-8c3f-ec3d5d188673" name="CATEGORY_NAME" displayName="Category" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="500" customAttributes="System.ComponentModel.DataAnnotations.Required" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a32c1aae-4688-4e8b-b8f4-cffa7399e014">
+            <field Id="e0655602-8d77-4820-b0ff-1efeada9b023" name="CATEGORY_DESC" displayName="Description" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="b5995c21-5683-4325-830c-2959e3ede56e">
+            <field Id="cb6dc436-a922-42b9-b4ad-64a16e3d49bc" name="UP_BY_USER_ID" displayName="Updated By" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="4e56a974-8e9a-4cfe-ab91-0bbf7826fdbe">
+            <field Id="9342c11e-44a3-4d27-9e9e-33a2b81343ab" name="UP_BY_DATE" columnType="DateTime" displayName="Updated On" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="04131eca-0fc4-4e87-be68-b7f907da40b4">
+            <field Id="1d3f8cc4-02d6-4428-b933-5093859c601e" name="DATE_CREATED" columnType="DateTime" displayName="Created" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="30aa3b6e-24c6-4ff4-a9a3-e6e2c7a95626">
+      <xpObject Id="3a012dd2-16b8-4ae9-95b5-bcb79c5dfd45" name="EXAM_MC_ANSWERS" baseClass="XPCustomObject" userFileName="EXAM_MC_ANSWERS" designerFileName="EXAM_MC_ANSWERS.Designer" className="EXAM_MC_ANSWERS" virtualBaseClass="XPCustomObject" virtualName="EXAM_MC_ANSWERS">
+        <fields>
+          <generalXpObjectHasFields Id="aa1d4e96-4f5a-45c6-b90b-f5091b5d3264">
+            <field Id="e427ef40-a9ed-4c37-9c18-d7bea558e23b" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c5cb0a65-582c-4c12-a12d-bdfe3121c9d3">
+            <field Id="1d5d94e6-8956-4362-89ec-930c3a2cb60d" name="QUESTION_ID" displayName="Question" virtualColumnType="EXAM_MC_QUESTIONS" logicalType="EXAM_MC_QUESTIONS" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="220467a1-7f22-4fd3-a91c-ae4f08b9a4d7">
+            <field Id="db86ce17-63a5-42aa-acd2-c458471247de" name="ANSWER_ID" virtualColumnType="EXAM_M_MC_ANSWERS" logicalType="EXAM_M_MC_ANSWERS" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="504f9504-bdb0-4cfe-ab80-8568a4a20a8b">
+            <field Id="65f4b828-f774-403e-afca-6082993429aa" name="ANSWER_W" displayName="Answer" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="090e04df-8e28-489b-8b2a-c305bb662bf9">
+            <field Id="9ab894a0-5399-4d0d-b6f9-9c18e173af56" name="ANSWER_IMAGE" columnType="ByteArray" displayName="Image" virtualColumnType="ByteArray" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ba32ceac-17b4-4617-90d3-7dde5b7f8ccd">
+            <field Id="c8267de1-e864-4149-85fc-a5442ca70d43" name="SORT_ORDER" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="faa5a2eb-d026-4d4c-bd21-6b0d8ee50603">
+            <field Id="69e2699d-332f-4fc9-bad8-c96488c5b845" name="UP_BY_USER_ID" displayName="Updated By" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="fe11a05f-3424-4591-9460-2b95324d11c0">
+            <field Id="2adbb19c-32a1-4e0e-9fb9-428477a848ff" name="UP_BY_DATE" columnType="DateTime" displayName="Updated On" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e0e369a8-b566-40c8-8e26-28ec953df668">
+            <field Id="0370c3cc-ba92-4365-a7aa-0ec35f03dfc8" name="DATE_CREATED" columnType="DateTime" displayName="Created" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="1d7e3162-9535-43a9-a730-12b28f010c16">
+      <xpObject Id="13e7ca3c-d8b4-4272-9fc9-7c73a5f03190" name="EXAM_EXAMINEE" baseClass="XPCustomObject" userFileName="EXAM_EXAMINEE" designerFileName="EXAM_EXAMINEE.Designer" className="EXAM_EXAMINEE" virtualBaseClass="XPCustomObject" virtualName="EXAM_EXAMINEE">
+        <fields>
+          <generalXpObjectHasFields Id="b7e246c7-2e9a-41c5-aa01-5668a53e1d88">
+            <field Id="a8f940d3-d673-4d21-bd03-c6be278058b4" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ace56e6e-ed04-48a3-9064-103e41dca67e">
+            <field Id="2ee1dfb6-e841-4b06-b6fd-0fd41c3fda3c" name="EXAM_ID" virtualColumnType="EXAM_EXAMINATION" logicalType="EXAM_EXAMINATION" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="4eafdb7b-7372-4a6e-b2dc-0307a50e4b59">
+            <field Id="a083b484-8f44-4d94-b747-1eff0189ee8f" name="EMP_ID" displayName="Employee Id" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0ec8bced-9cb8-48bf-9723-5a77a24676a2">
+            <field Id="1879499a-ad27-4b00-bfe4-23e21a5e6772" name="FULLNAME" displayName="Name" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d989b7ad-5662-4fb4-aa15-8d2d5abfe0df">
+            <field Id="3e16abcc-c4b0-46a0-9091-d7043ea99aa0" name="UP_BY_USER_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="edd74db2-561a-46ea-b936-4e1b66917044">
+            <field Id="52130a4f-46b5-4f74-862e-e46579bb4ee3" name="UP_BY_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0a4f48a1-4c86-4285-8805-afdaf8b3749d">
+            <field Id="f17b7fc2-c4a8-45f1-98c2-f84642647bc2" name="DATE_CREATED" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="4a907591-3cd7-4d57-87ce-98451be1c3c4">
+      <xpObject Id="08a52399-20ff-400e-8dae-fd008777b451" name="EXAM_ACTUAL_GROUP" baseClass="XPCustomObject" userFileName="EXAM_ACTUAL_GROUP" designerFileName="EXAM_ACTUAL_GROUP.Designer" className="EXAM_ACTUAL_GROUP" virtualBaseClass="XPCustomObject" virtualName="EXAM_ACTUAL_GROUP">
+        <fields>
+          <generalXpObjectHasFields Id="8eb3be45-29fd-496b-83aa-c8eae35ec016">
+            <field Id="bdea0801-beb0-44f3-b75a-972a552404cf" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="1a2f62d4-8262-4ec8-b2d1-8b1b7ca029ca">
+            <field Id="3794a45e-4a67-44eb-a750-e823b673c6e9" name="EXAM_ID" virtualColumnType="EXAM_EXAMINATION" logicalType="EXAM_EXAMINATION" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="2e32439a-98e6-4439-9f54-6c4456c5b462">
+            <field Id="e90a3159-fecd-4d5c-8fb4-b6e2742023ce" name="EMP_ID" displayName="Examinee" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="2734a454-2d0e-4ecf-9655-ab3de0b6b96f">
+            <field Id="46af73e6-bbcc-4b30-af41-5e0f2a9c6a3c" name="GROUP_ID" virtualColumnType="EXAM_Q_GROUP" logicalType="EXAM_Q_GROUP" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0e38a143-ccdb-453f-a121-7b1b0812d144">
+            <field Id="82e26dc6-11ec-4b8b-bd0a-8552c1828b89" name="POSITION" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="4cd69513-d4fb-4c41-9c30-ee15f02ade10">
+            <field Id="6feba4de-221b-4845-9acc-ff14256b41c6" name="UP_BY_USER_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ced368f9-3c79-4140-b734-7ce9343d5245">
+            <field Id="bf89cf42-4b2b-4872-8eaf-29a5becccf43" name="UP_BY_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="9bb30fd4-3b4c-4704-860b-3cee3245cc9d">
+            <field Id="b5ec7357-4d35-45b1-8f97-4152486f60fd" name="DATE_CREATED" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+        <saTargets>
+          <simpleAssociation Id="e6e000c7-78fa-42d5-9724-c02aae0b3497" sourceCollectionName="EXAM_ACTUAL_Qs" name="EXAM_Q_ARR_ACTUALReferencesEXAM_GROUP_ARR_ACTUAL" targetFieldName="GROUP_ID_ACTUAL">
+            <xpObjectMoniker Id="356dae3e-2611-41cf-8329-a6d8ff745213" />
+          </simpleAssociation>
+        </saTargets>
+        <collectionFields>
+          <xpObjectHasCollectionFields Id="292521f5-707a-4eff-a49d-ecf02bd71a8f">
+            <collectionField Id="e56ffaab-5604-4f0d-b9cc-ad19ed8b630c" name="EXAM_ACTUAL_Qs" />
+          </xpObjectHasCollectionFields>
+        </collectionFields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="175621ff-6657-4e2a-a787-acd5670f2ce8">
+      <xpObject Id="bd339126-f756-4420-b6c5-67a43083b88c" name="EXAM_M_MC_QUESTIONS" baseClass="XPCustomObject" userFileName="EXAM_M_MC_QUESTIONS" designerFileName="EXAM_M_MC_QUESTIONS.Designer" className="EXAM_M_MC_QUESTIONS" virtualBaseClass="XPCustomObject" virtualName="EXAM_M_MC_QUESTIONS">
+        <fields>
+          <generalXpObjectHasFields Id="d7a4c686-9b47-4843-8c46-2ee0e3abb331">
+            <field Id="52b09034-9a21-4693-a5d4-6ec43e73710b" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c2738c01-bbc5-4384-b7f3-bf5f2ecf21c2">
+            <field Id="15ed6eb4-556c-49e4-aaec-3dd63aa0a018" name="CATEGORY_ID" displayName="Category" virtualColumnType="EXAM_Q_CATEGORY" logicalType="EXAM_Q_CATEGORY" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="fc48c222-995c-4786-9a1e-9d32c6002401">
+            <field Id="007dcda4-991b-45e4-a3fc-f05a38c2c317" name="QUESTION_W" displayName="Question" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5afb4c4e-6c08-4bef-830a-0620d398c76a">
+            <field Id="53f79716-06f3-4976-b9d0-155f8958570d" name="QUESTION_IMAGE" columnType="ByteArray" displayName="Image" virtualColumnType="ByteArray" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="3fe97626-962a-458c-b14c-743463a2d90f">
+            <field Id="1f9ef6f8-501d-4271-acd5-9fcac665b273" name="QUESTION_DESC" displayName="Description" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="fa55e996-670d-477d-bd53-ab2070757ab9">
+            <field Id="335b8fa8-bd86-4680-8453-a90a7dd6c3d7" name="ANSWER_ID" displayName="Answer" virtualColumnType="EXAM_M_MC_ANSWERS" logicalType="EXAM_M_MC_ANSWERS" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c4a9787e-0ff5-4003-9199-e0185a10dcae">
+            <field Id="ed0f57b1-6184-42b2-b21e-4aac7f14d67b" name="UP_BY_USER_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="3d235089-59c6-4dce-9d8d-d5af3900b871">
+            <field Id="44ca2197-0a81-4ab0-b93a-2200ee75e09b" name="UP_BY_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="338c47a5-4b7e-4531-8c4c-18c20f8248b8">
+            <field Id="bcc5d380-fa3d-46eb-86f8-6ab98e2cd704" name="DATE_CREATED" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+        <saTargets>
+          <simpleAssociation Id="6766fc88-04a7-45b2-b97e-f0ed8c288af0" sourceCollectionName="EXAM_M_MC_ANSWERSs" name="EXAM_M_MC_ANSWERSReferencesEXAM_M_MC_QUESTIONS" targetFieldName="QUESTION_ID">
+            <xpObjectMoniker Id="8802a818-c543-4290-a0a1-5bbe1a2222ba" />
+          </simpleAssociation>
+        </saTargets>
+        <collectionFields>
+          <xpObjectHasCollectionFields Id="93c1c408-63d2-4bbf-afb1-3c18984b604f">
+            <collectionField Id="40efa082-b484-4b1b-a981-940c5c766d80" name="EXAM_M_MC_ANSWERSs" />
+          </xpObjectHasCollectionFields>
+        </collectionFields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="7b92582f-7874-4ab2-8f39-30f421c6e086">
+      <xpObject Id="8802a818-c543-4290-a0a1-5bbe1a2222ba" name="EXAM_M_MC_ANSWERS" baseClass="XPCustomObject" userFileName="EXAM_M_MC_ANSWERS" designerFileName="EXAM_M_MC_ANSWERS.Designer" className="EXAM_M_MC_ANSWERS" virtualBaseClass="XPCustomObject" virtualName="EXAM_M_MC_ANSWERS">
+        <fields>
+          <generalXpObjectHasFields Id="1ae8c47d-21d0-4ee4-b29e-82783a6c1263">
+            <field Id="fc08acf0-1ab1-49cf-8a85-371af7d5fd8c" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="48ce0c7f-cfa8-4fd2-a470-e51e7d4180b5">
+            <field Id="7977419a-468c-4745-9d3c-626a69e54a48" name="QUESTION_ID" displayName="Question" virtualColumnType="EXAM_M_MC_QUESTIONS" logicalType="EXAM_M_MC_QUESTIONS" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="504b0c85-8008-44d0-bd66-411ac5d99fde">
+            <field Id="f8d7a4a0-91bc-4ad1-9f75-935cbad815de" name="ANSWER_W" displayName="Answer" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0fbd85bf-92d7-4798-8f31-c125cecca59f">
+            <field Id="62479204-5a28-48bf-a27f-829814edd36e" name="ANSWER_IMAGE" columnType="ByteArray" displayName="Image" virtualColumnType="ByteArray" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a284fe37-0259-4fb9-8a14-b310addb1d61">
+            <field Id="d970ac1b-9812-4bd2-8b5a-7a9e0da153b7" name="UP_BY_USER_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e77e1d8a-8fb2-4eb2-84ab-81a2fffd9793">
+            <field Id="6d20e145-09ee-4ece-a842-0cda1312510e" name="UP_BY_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d79522a1-7b3e-4958-ba6d-24f737952ffb">
+            <field Id="5eb35fff-96e3-45e7-bc9b-c0127f60113c" name="DATE_CREATED" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="e93aaa55-6c4a-4723-a1ac-e3a7ae480d01">
+      <xpObject Id="a7dcc60e-71f3-45c3-b1ad-e0d52aabf3b0" name="EXAM_M_EXACT_QUESTIONS" baseClass="XPCustomObject" userFileName="EXAM_M_EXACT" designerFileName="EXAM_M_EXACT.Designer" className="EXAM_M_EXACT_QUESTIONS" virtualBaseClass="XPCustomObject" virtualName="EXAM_M_EXACT_QUESTIONS">
+        <fields>
+          <generalXpObjectHasFields Id="f174a03b-03af-4947-ab5f-acc49a003df5">
+            <field Id="0e3eb47a-a6b5-467d-84d1-bf2b2f1f65f6" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a8e9b92c-40c3-48d7-a488-626af188f896">
+            <field Id="7a2f6db1-f305-4971-9f7a-0d68f034ffb5" name="CATEGORY_ID" displayName="Category" virtualColumnType="EXAM_Q_CATEGORY" logicalType="EXAM_Q_CATEGORY" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="098a69e3-6ad1-4d89-81a9-f11074859271">
+            <field Id="f03c43c7-7309-4617-8ea6-56e007c20813" name="QUESTION_W" displayName="Question" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="dee70cca-4f3e-495b-8d5d-054801e4fa3e">
+            <field Id="1f9eeb42-e925-4235-b6c8-979b56d07191" name="QUESTION_IMAGE" columnType="ByteArray" displayName="Image" virtualColumnType="ByteArray" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="2795ccfb-204f-4895-88f9-99f55a84cae9">
+            <field Id="6ef45f10-40bf-4e82-b0c1-57430ba69a22" name="QUESTION_DESC" displayName="Description" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="99d48c3d-7ec5-422d-8109-a8ab554c5000">
+            <field Id="d6c0781f-b435-4e0e-9b93-d3e6eb399ffe" name="ANSWER_W" displayName="Answer" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f10be1eb-3b6d-44d7-850d-0e0fb69c9ff7">
+            <field Id="4c749eb5-5c85-4fca-961a-f2e86335bf45" name="UP_BY_USER_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="fac5ee2e-108c-4a04-99d2-99e84df4862c">
+            <field Id="a70ada3b-278e-46ad-a330-0cf41d185998" name="UP_BY_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c567dcfb-8571-4a57-829e-f9c3e55bc2b3">
+            <field Id="0cba4184-0737-4c07-81f7-3aa2c80458e4" name="DATE_CREATED" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="31c86559-ad71-487f-9af6-dd564ea8f91e">
+      <xpObject Id="040f4d49-cbaf-451f-b4ec-b051291fd65a" name="EXAM_EXACT_QUESTIONS" baseClass="XPCustomObject" userFileName="EXAM_EXACT_QUESTIONS" designerFileName="EXAM_EXACT_QUESTIONS.Designer" className="EXAM_EXACT_QUESTIONS" virtualBaseClass="XPCustomObject" virtualName="EXAM_EXACT_QUESTIONS">
+        <fields>
+          <generalXpObjectHasFields Id="cdf437c3-e515-4dd9-95e3-5fa24516caff">
+            <field Id="4856ff8e-51af-4887-a0dd-46a58f15d394" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ac435c52-f51b-4afb-9c48-bf45d3e0ef72">
+            <field Id="4350a972-b2d1-460b-92c9-4e157b276249" name="GROUP_QUESTION_ID" virtualColumnType="EXAM_Q_GROUP" logicalType="EXAM_Q_GROUP" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="253d08e8-6a37-49c3-b00a-e27419e5d14d">
+            <field Id="13279be9-fe67-4b98-8aeb-c15815893820" name="CATEGORY_ID" displayName="Category" virtualColumnType="EXAM_Q_CATEGORY" logicalType="EXAM_Q_CATEGORY" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="40dc9632-05a9-46b6-9dd4-5a35560cf75a">
+            <field Id="59248bc3-2905-432a-97b6-114513370ec3" name="QUESTION_ID" virtualColumnType="EXAM_M_EXACT_QUESTIONS" logicalType="EXAM_M_EXACT_QUESTIONS" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e034eeec-ea24-4f08-b14b-43ab189d573b">
+            <field Id="adb92c84-cb9d-462d-89da-603c547a583f" name="QUESTION_W" displayName="Question" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="8e39fdf3-8296-43dd-bc18-7fb24ce50073">
+            <field Id="47ab2c9a-4c34-49c8-a581-f92e6bb071d6" name="QUESTION_IMAGE" columnType="ByteArray" displayName="Image" virtualColumnType="ByteArray" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="cd2b4262-e532-44cd-95c7-9a5fe11a3fd8">
+            <field Id="9b777c8e-6036-4cc4-94e0-c3786aecf7b8" name="QUESTION_DESC" displayName="Instructions" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5321c98a-034e-49cf-9349-4c6c8d38b8d5">
+            <field Id="e221295c-35ee-46ce-adac-278ccb014f61" name="ANSWER_W" displayName="Answer" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="95a43ce9-e4ae-43d3-991b-9d1f7a62a002">
+            <field Id="6ed8dc21-5aaf-4f9c-80a4-bcda9f69bf00" name="SORT_ORDER" columnType="Decimal" displayName="Order" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="18936821-ffe4-4ca7-b416-640123bbd320">
+            <field Id="cb2bfd7f-2a06-4049-b03f-b71be6ef84eb" name="UP_BY_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f8521b12-06fe-42fb-b61c-34c4824f5937">
+            <field Id="244d0721-781e-44a7-8195-c1d42de6a184" name="UP_BY_USER_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d40792f8-d53c-4e66-b9ae-ac70111586c2">
+            <field Id="470430ba-9424-47b2-ac2f-eb5c50ededf1" name="DATE_CREATED" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="effd316d-70c1-4f05-8497-20f3b9fc1d51">
+      <xpObject Id="95661e8d-0ad5-46e6-8299-b7801204aedb" name="EXAM_M_ESSAY_QUESTIONS" baseClass="XPCustomObject" userFileName="EXAM_M_ESSAY_QUESTIONS" designerFileName="EXAM_M_ESSAY_QUESTIONS.Designer" className="EXAM_M_ESSAY_QUESTIONS" virtualBaseClass="XPCustomObject" virtualName="EXAM_M_ESSAY_QUESTIONS">
+        <fields>
+          <generalXpObjectHasFields Id="763f7ed1-849e-46fd-9eb6-d404654bd2eb">
+            <field Id="9d1ac7a5-95b9-416d-9e90-5290497f40ce" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="4f233217-1571-48a5-9e47-4f20d73d20c2">
+            <field Id="ea810b4e-8feb-4c7e-af75-80ecb364301c" name="CATEGORY_ID" displayName="Category" virtualColumnType="EXAM_Q_CATEGORY" logicalType="EXAM_Q_CATEGORY" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="01059966-2321-422f-9756-6d1ef8e39ba6">
+            <field Id="a3593cad-d149-4e22-b1be-21f83dd3f59f" name="QUESTION_W" displayName="Question" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="db727990-3a77-438b-bb9b-92017b322d99">
+            <field Id="3c3790b2-65e9-4570-82b7-1c6c290766cb" name="QUESTION_IMAGE" columnType="ByteArray" displayName="Image" virtualColumnType="ByteArray" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="bde284b4-2aae-4233-9fb3-1daf4bf66eea">
+            <field Id="72d7892d-6278-482d-aebe-d3b3129e360e" name="QUESTION_DESC" displayName="Description" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="511ab3f2-7369-4921-9c91-f6cfbd81a6b9">
+            <field Id="9e2fc0cd-4e78-4876-97af-04e56842bb1f" name="POINTS" columnType="Decimal" displayName="Points" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d70b40f9-5bcd-4ff2-a3cc-e1e5f21fc0d3">
+            <field Id="bba5bad2-a1bf-4eaf-b744-670d82f53b74" name="UP_BY_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d7762d84-8f88-4908-b4c5-d3679a6d719f">
+            <field Id="f26a1901-a751-4f4b-beb1-dd710aefd7c5" name="UP_BY_USER_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f3b75c51-2316-4a67-9fa9-ec162ebc3095">
+            <field Id="8d71de0d-1004-4e52-8f36-ead036988e92" name="DATE_CREATED" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="f157be55-7a1f-487d-8353-74ad5ca7b382">
+      <xpObject Id="75a32f9c-3a79-423b-881d-d10e3ed1a77d" name="EXAM_ESSAY_QUESTIONS" baseClass="XPCustomObject" userFileName="EXAM_ESSAY_QUESTIONS" designerFileName="EXAM_ESSAY_QUESTIONS.Designer" className="EXAM_ESSAY_QUESTIONS" virtualBaseClass="XPCustomObject" virtualName="EXAM_ESSAY_QUESTIONS">
+        <fields>
+          <generalXpObjectHasFields Id="dc18820f-56c0-47e5-bc7c-c845946e9e43">
+            <field Id="9d22e46d-7159-4611-a191-7a679795ca5d" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a5349663-00d7-4fd8-bdfe-d7f9a5d42f68">
+            <field Id="0abb414d-0ed4-4a86-a1c1-b120dd2a978e" name="GROUP_QUESTION_ID" virtualColumnType="EXAM_Q_GROUP" logicalType="EXAM_Q_GROUP" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="7bb3b5e8-003e-4953-b875-c2b450e76e32">
+            <field Id="696dd555-f2f8-4df6-9695-d5c00f227cbb" name="CATEGORY_ID" displayName="Category" virtualColumnType="EXAM_Q_CATEGORY" logicalType="EXAM_Q_CATEGORY" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="199eda65-4ccb-4767-af79-e36031035ae4">
+            <field Id="d307cc9c-d783-4ca3-af6f-1acd72bef0c3" name="QUESTION_ID" virtualColumnType="EXAM_M_ESSAY_QUESTIONS" logicalType="EXAM_M_ESSAY_QUESTIONS" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="70b64da5-74b8-4358-918d-d995378654cf">
+            <field Id="fe1c94b9-051b-4db5-b4d5-92468c801e4c" name="QUESTION_W" displayName="Question" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="9d4d5329-847f-47c8-90fa-83aba79aee1f">
+            <field Id="087635de-cafb-4786-bda7-2999947c6ceb" name="QUESTION_IMAGE" columnType="ByteArray" displayName="Image" virtualColumnType="ByteArray" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="17a9ae05-0296-45fc-b866-4652d3595873">
+            <field Id="42cc2bc9-56ff-4ca3-9799-9ddb042fa9c0" name="QUESTION_DESC" displayName="Instructions" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="05582868-b7c3-42e8-af6b-48bb2ba4873d">
+            <field Id="ab08110e-3822-4385-9c78-900ffd362a5a" name="POINTS" columnType="Decimal" displayName="Points" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="2853ffb0-341a-484e-9925-dfc00ceea4f7">
+            <field Id="a60fb205-6de1-47a6-9e84-2e7a30ef9cb6" name="SORT_ORDER" columnType="Decimal" displayName="Order" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="6cf9b3aa-3805-4912-ad8a-ea03d66b6077">
+            <field Id="0525a5a4-7695-4e19-bc7b-1a6c060f8734" name="UP_BY_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="708d7c8b-af9e-4e7a-9dc5-07b7e2285c78">
+            <field Id="ff6b9fc1-ba09-48e7-9aa0-a809a36f78b6" name="UP_BY_USER_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="123ac059-c796-4776-bb58-fcb9e6fd30bb">
+            <field Id="89d2d2d9-a971-47e8-b1dd-d01eb430df5d" name="DATE_CREATED" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="a8772a81-db6f-4c7a-a494-7e76f229ca99">
+      <xpObject Id="c3eae357-8e38-4f3a-8883-f5a9b878e65a" name="EXAM_ACTUAL_ANS" baseClass="XPCustomObject" userFileName="EXAM_ACTUAL_ANS" designerFileName="EXAM_ACTUAL_ANS.Designer" className="EXAM_ACTUAL_ANS" virtualBaseClass="XPCustomObject" virtualName="EXAM_ACTUAL_ANS">
+        <fields>
+          <generalXpObjectHasFields Id="743f152c-4a2b-4f68-ae9f-dcecf999bedb">
+            <field Id="7d197cb9-a770-428a-b9ab-5e60af6ec330" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e5b9562f-64ff-4970-81ee-a9291559cfe8">
+            <field Id="f3f62f5c-93ce-41ea-b4da-cedfbdae4ff1" name="QUESTION_ID_ACTUAL" virtualColumnType="EXAM_ACTUAL_Q" logicalType="EXAM_ACTUAL_Q" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="db3c359e-720e-4dcb-938f-8ff3f1a88d2f">
+            <field Id="59a3a489-4a19-4724-8eb4-8518ebad7e13" name="EXAM_ID" virtualColumnType="EXAM_EXAMINATION" logicalType="EXAM_EXAMINATION" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="fae404ec-171b-493e-9ab4-962301adb6ad">
+            <field Id="d4bead2a-4e75-49a3-86cf-d4c246041c86" name="EMP_ID" displayName="Examinee" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="23b473ec-f04b-4379-89d6-88b5353b6014">
+            <field Id="e84d7ce0-bb62-49a5-8d0c-fca81c7452c5" name="EXAM_QUESTION_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="52154ef5-8a89-4f92-bf38-846cc5d9c384">
+            <field Id="1bf6afc4-873f-4466-97cc-278239b9fcc9" name="QUESTION_W" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="2fd442b6-1326-4a53-b295-0c461fcfb4f7">
+            <field Id="aaaf2519-19d7-4479-84fd-28de7ba331ad" name="ANSWERED" displayName="Answered" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5f31f2da-456f-49f4-9b6b-6615bbb8b77f">
+            <field Id="ab6d349d-3b15-4793-8b3e-b685bd508dca" name="QUESTION_WORTH" columnType="Decimal" displayName="# of Items" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="7f406d34-1afe-4ff0-a283-352bf6cb42d7">
+            <field Id="6a0c1c79-2836-4012-ba3c-8d41d2cf2c48" name="POINTS_GAINED" columnType="Decimal" displayName="Score" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="902d70a7-70c1-4330-acf3-5eaa977c0cfd">
+            <field Id="fa621c07-1341-4f91-83ba-f566dc7baf03" name="ELAPSED_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="bdb15b52-e8e1-456e-b492-f579a0a9a472">
+            <field Id="4eee5e66-c291-426c-83d7-23e54ff60fa6" name="UP_BY_USER_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="b90488c0-a007-4c94-868b-30ac70b53808">
+            <field Id="3dd4abbe-85e2-44ff-99d3-d7592c71babb" name="UP_BY_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="83792106-3191-4ea0-bc47-52d2d11df4cc">
+            <field Id="835f68b6-8212-4695-844f-15b783bb1608" name="DATE_CREATED" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="25641345-4a48-4d9a-aa59-aa71d36258d0">
+      <xpObject Id="1d58b6c4-70cb-4a49-8310-5f236cfe4155" name="EXAM_COURSE" baseClass="XPCustomObject" userFileName="EXAM_COURSE" designerFileName="EXAM_COURSE.Designer" className="EXAM_COURSE" virtualBaseClass="XPCustomObject" virtualName="EXAM_COURSE">
+        <fields>
+          <generalXpObjectHasFields Id="634612de-be3d-4843-862b-cbceabc1c380">
+            <field Id="fc6398b4-8ff1-43fb-80a1-a4e2d46febdf" name="ID" columnType="Guid" key="true" isIdentity="true" virtualColumnType="Guid" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="b0d53e49-5955-45fd-b5a1-de2e77e2d5b4">
+            <field Id="d8372500-40e1-40f8-8e3c-7498a3a69a50" name="COURSE_NAME" displayName="Course" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="500" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="46377b42-7ca4-4c47-bc70-2bc2f09b5cba">
+            <field Id="fbe8558d-df1e-4f97-a504-e650b0d197cb" name="COURSE_DESC" displayName="Description" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5cfaebcf-ff16-4b19-9def-197996aed0b2">
+            <field Id="0f3b94f3-63bc-47ba-8dfe-535aa36fcb41" name="UP_BY_USER_ID" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="2fa8fec6-8d41-41eb-8be1-b8ba379a48a7">
+            <field Id="7546f034-7638-4070-9dfc-4ed03bf83c2f" name="UP_BY_DATE" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="249aa329-efe3-4cf9-99ca-07f5c65daee8">
+            <field Id="5ef40cc8-5a0d-4e24-bbe5-45aafea37fd1" name="DATE_CREATED" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+  </classes>
+</dataBaseObjectModel>

@@ -1,0 +1,375 @@
+﻿.lblUserLoc {
+    float: left;
+    width: 100%;
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #194569;
+    margin-bottom: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.act_cap label{
+    font-size:16px !important;
+    color:#333333 !important;
+}
+
+.dxtcLite_MaterialCompact.dxtc-top > .dxtc-stripContainer .dxtc-activeTab {
+    border-bottom: 3px solid #194569 !important;
+}
+
+.profile_img1 {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 115px;
+    height: 115px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    background-color: #eee;
+    border-radius: 50%;
+}
+.lblPageTitleHead {
+    float: left;
+    color: black;
+    text-align: center;
+    width: 100%;
+    font-weight: normal;
+    letter-spacing: 1px;
+    font-size: 36px;
+}
+.lblPageTitleHead1 {
+    font-size: 26px;
+}
+
+.btnFloat, div.btnFloat table {
+    float: left;
+    margin-right: 3px;
+}
+
+td {
+    border-radius: 0px !important;
+}
+
+.dxpLite_MaterialCompact .dxp-current {
+    background-color: #0077b6 !important;
+}
+
+.dxpcLite_MaterialCompact .dxpc-mainDiv {
+    border: none;
+}
+
+.lbMsg {
+    color: #cc0000;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.lbl1 {
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    padding-bottom: 13px;
+}
+
+.lbl123 {
+    float: left;
+    text-align: right;
+    width: 110px;
+    font-size: 14px;
+    font-weight: normal;
+    color: black;
+    letter-spacing: 0.8px;
+    margin: 5px;
+}
+
+.lbl124 {
+    float: left;
+    text-align: left;
+    width: 110px;
+    font-size: 14px;
+    font-weight: normal;
+    color: black;
+    letter-spacing: 0.8px;
+    margin: 0px;
+}
+
+.pHead1 {
+    float: left;
+    font-weight: 600;
+    font-size: 16px;
+    color: #006400;
+    color: #124B81 !important;
+    padding: 10px 5px;
+    letter-spacing: 0.8PX;
+}
+
+.dxeEditAreaSys {
+    height: 2rem !important;
+}
+
+.ro1 {
+    color: #333333 !important;
+}
+
+.lab2 {
+    float: left;
+    width: 100%;
+    height: auto;
+    color: black;
+    font-size: 16px;
+    letter-spacing: 0.3px;
+    margin: 15px 0px 5px;
+}
+
+.center {
+    margin: auto;
+    width: 60%;
+    /*border: 3px solid #73AD21;*/
+    padding: 10px;
+}
+
+.head1 {
+    float: left;
+    font-size: 1.68rem;
+    color: #0c7c72;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-left: 6px;
+    color: #194569;
+}
+
+.dxeEditAreaSys {
+    height: 2rem !important;
+}
+
+.sm12 {
+    float: left;
+    margin: auto;
+    padding-top: 10px;
+    padding-left: 20px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    font-size: 15px;
+    color: black;
+}
+
+.sm13 {
+    float: right;
+    margin: auto;
+    padding-top: 10px;
+    padding-left: 20px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    font-size: 15px;
+    color: #0c7c72;
+    color: #194569;
+}
+
+.head2 {
+    float: left;
+    width: 100%;
+    height: auto;
+    color: #124B81;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+    margin: 10px 0px 15px;
+}
+
+
+.lab3 {
+    float: left;
+    width: 100%;
+    height: auto;
+    color: #2a2a2a;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin: 15px 0px 5px;
+}
+
+.blue-text {
+    color: #507dc1 !important;
+}
+
+.row {
+    margin-bottom: 5px !important;
+}
+
+.pad20 {
+    padding: 0px 20px !important;
+    /*padding-top:0px !important;*/
+}
+
+.inputCustom {
+    font-size: 16px;
+    font-weight: normal;
+    color: black;
+    padding-top: 15px;
+    margin-top: 5px;
+    letter-spacing: 0.5px;
+}
+
+.div1 {
+    float: left;
+    padding: 10px !important;
+    border: solid 1px #DFDFDF;
+    height: auto;
+    margin: 5px;
+}
+
+.div1_header {
+    float: left;
+    width: 100%;
+    height: auto;
+    font-size: 19px;
+    margin-bottom: 5px;
+    color: #039be5;
+}
+
+.div1_Label {
+    float: left;
+    width: 100%;
+    height: auto;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+/*.dxgvFooter_MaterialCompact {
+    font-weight: bold !important;
+    font-size: 20px;
+}*/
+
+hr {
+    height: 1px;
+    background-color: #c9c6c6;
+    border: none;
+}
+
+.dxic > .dxeDisabled_MaterialCompact {
+    color: red !important;
+}
+
+.iheader {
+    padding: 15px;
+}
+
+.iprofile {
+    padding: 5px;
+}
+    .iprofile .card .title1 {
+        display: block;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        color: #072F5F;
+        color: #00468B;
+        color: #0c7c72;
+        color: #194569;
+        margin: 5px;
+    }
+    .iprofile .cbody {
+        display: block;
+        font-size: 15px;
+        color: #000;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+    }
+
+    .iprofile .cbody2 {
+        display: block;
+        font-size: 14px;
+        color: #373636;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin: 5px;
+    }
+
+.title1 {
+    display: block;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #072F5F;
+    color: #00468B;
+    margin: 5px;
+}
+
+#tb_icarddetails {
+    /*font-family: Arial, Helvetica, sans-serif;*/
+    border-collapse: collapse;
+    width: 100%;
+}
+
+    #tb_icarddetails th {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        text-align: right;
+        width: 30%;
+        letter-spacing: 0.5px;
+        font-weight: normal;
+    }
+
+    #tb_icarddetails td {
+        /*border-right: 1px solid #ddd;*/
+        padding: 3px;
+        text-align: left;
+        width: 70%;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    #tb_icarddetails tr:nth-child(odd) {
+        background-color: #f2f2f2;
+    }
+
+    #tb_icarddetails tr:hover {
+        /*background-color: #ddd;*/
+    }
+
+
+.popupMsgHead {
+    float: left;
+    text-align: center;
+    color: #333333;
+    letter-spacing: 1px;
+    width: 100%;
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+.popupMsgBody {
+    float: left;
+    text-align: center;
+    color: #333333;
+    letter-spacing: 1px;
+    width: 100%;
+    font-size: 20px;
+}
+.lMsg {
+    text-transform: none;
+    float: right;
+    font-size: 16px;
+    margin: 2px 5px !important;
+    width: auto;
+    text-align: left;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: #26580F;
+}
+
+.lMsg1 {
+    text-transform: none;
+    float: left;
+    font-size: 16px;
+    margin: 2px 15px !important;
+    width: auto;
+    text-align: left;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: #26580F;
+}

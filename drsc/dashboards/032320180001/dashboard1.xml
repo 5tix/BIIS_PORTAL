@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dashboard>
+  <Title Text="COLLECTION SUBPORT MISC " />
+  <DataSources>
+    <SqlDataSource ComponentName="DataSource1">
+      <Name>CustomSqlQuery1</Name>
+      <Connection Name="CASH_COLLECTION_OracleDataAccessClient" FromAppConfig="true" />
+      <Query Type="CustomSqlQuery" Name="CustomSqlQuery1">
+        <Sql>SELECT * FROM SUBPORT_ORMISC</Sql>
+      </Query>
+      <ConnectionOptions CloseConnection="true" CommandTimeout="0" />
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <Chart ComponentName="chartDashboardItem1" Name="Chart 1" DataSource="DataSource1" DataMember="CustomSqlQuery1">
+      <DataItems>
+        <Measure DataMember="MORAMT" DefaultId="DataItem0" />
+        <Dimension DataMember="LOCATION" TopNEnabled="true" TopNCount="10" TopNMeasure="DataItem0" DefaultId="DataItem1" />
+      </DataItems>
+      <Arguments>
+        <Argument DefaultId="DataItem1" />
+      </Arguments>
+      <Panes>
+        <Pane Name="Pane 1">
+          <Series>
+            <Simple>
+              <Value DefaultId="DataItem0" />
+            </Simple>
+          </Series>
+        </Pane>
+      </Panes>
+    </Chart>
+    <Grid ComponentName="gridDashboardItem1" Name="Grid 1" DataSource="DataSource1" DataMember="CustomSqlQuery1">
+      <DataItems>
+        <Dimension DataMember="LOCATION" DefaultId="DataItem0" />
+        <Measure DataMember="MORAMT" DefaultId="DataItem1">
+          <NumericFormat FormatType="Number" Unit="Ones" IncludeGroupSeparator="true" />
+        </Measure>
+      </DataItems>
+      <GridColumns>
+        <GridDimensionColumn>
+          <Dimension DefaultId="DataItem0" />
+        </GridDimensionColumn>
+        <GridMeasureColumn>
+          <Measure DefaultId="DataItem1" />
+        </GridMeasureColumn>
+      </GridColumns>
+      <GridOptions />
+    </Grid>
+    <RangeFilter ComponentName="rangeFilterDashboardItem1" Name="RangeFilter 1" DataSource="DataSource1" DataMember="CustomSqlQuery1">
+      <InteractivityOptions IgnoreMasterFilters="false" />
+      <DataItems>
+        <Measure DataMember="MORAMT" DefaultId="DataItem0" />
+        <Dimension DataMember="MORDATE" DateTimeGroupInterval="MonthYear" DefaultId="DataItem1" />
+      </DataItems>
+      <Argument DefaultId="DataItem1" />
+      <Series>
+        <Simple SeriesType="Line">
+          <Value DefaultId="DataItem0" />
+        </Simple>
+      </Series>
+    </RangeFilter>
+    <ComboBox ComponentName="comboBoxDashboardItem1" Name="DATE FILTER" DataSource="DataSource1" DataMember="CustomSqlQuery1">
+      <DataItems>
+        <Dimension DataMember="MORDATE" DefaultId="DataItem0" />
+      </DataItems>
+      <FilterDimensions>
+        <Dimension DefaultId="DataItem0" />
+      </FilterDimensions>
+    </ComboBox>
+  </Items>
+  <LayoutTree>
+    <LayoutGroup Orientation="Vertical" Weight="100">
+      <LayoutGroup Orientation="Vertical" Weight="100">
+        <LayoutGroup Weight="29.695598622527214">
+          <LayoutItem DashboardItem="comboBoxDashboardItem1" Weight="10.638041917439368" />
+          <LayoutItem DashboardItem="rangeFilterDashboardItem1" Weight="119.05755670508785" />
+        </LayoutGroup>
+        <LayoutGroup Weight="220.192041826911">
+          <LayoutGroup Orientation="Vertical" Weight="147.5288570850683">
+            <LayoutItem DashboardItem="chartDashboardItem1" Weight="149.88764044943821" />
+          </LayoutGroup>
+          <LayoutItem DashboardItem="gridDashboardItem1" Weight="52.471142914931704" />
+        </LayoutGroup>
+      </LayoutGroup>
+    </LayoutGroup>
+  </LayoutTree>
+</Dashboard>

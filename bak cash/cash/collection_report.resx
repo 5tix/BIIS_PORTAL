@@ -1,0 +1,175 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <metadata name="sqlDataSource1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <data name="customSqlQuery1.Sql" xml:space="preserve">
+    <value>SELECT "OR_MSTR"."ORNO",  "OR_MSTR"."FULLNAME1",
+SUM(CASE WHEN "SUBPORT_DETAILS"."ACCT_CODE" = 559 THEN "AMOUNT" END) AS "559", 
+SUM(CASE WHEN "SUBPORT_DETAILS"."ACCT_CODE" = 611 THEN "AMOUNT" END) AS "611", 
+SUM(CASE WHEN "SUBPORT_DETAILS"."ACCT_CODE" = 613 THEN "AMOUNT" END) AS "613", 
+SUM(CASE WHEN "SUBPORT_DETAILS"."ACCT_CODE" = 620 THEN "AMOUNT" END) AS "620", 
+SUM(CASE WHEN "SUBPORT_DETAILS"."ACCT_CODE" = 621 THEN "AMOUNT" END) AS "621", 
+SUM(CASE WHEN "SUBPORT_DETAILS"."ACCT_CODE" = 628 THEN ( CASE WHEN "SUBPORT_DETAILS"."ITEM_ID" = 0028 THEN 0 ELSE "AMOUNT" END)  END) AS "628", 
+SUM(CASE WHEN "SUBPORT_DETAILS"."ACCT_CODE" = 629 THEN "AMOUNT" END) AS "629", 
+SUM(CASE WHEN "SUBPORT_DETAILS"."ACCT_CODE" = 678 THEN "AMOUNT" END) AS "678", 
+SUM(CASE WHEN "OR_MSTR"."APPLIC_CODE" IN ('009','010','011','012','013','014','017','024','025','026','033','034','035','036','037','038','039','040','044','045','054','055') THEN CASE WHEN "SUBPORT_DETAILS"."ITEM_ID" = 0028 THEN "AMOUNT" END END) AS "ICI",
+SUM(CASE WHEN "OR_MSTR"."APPLIC_CODE" IN ('001','002','003','004','005','006','007','008','015','016','018','019','020','021','022','023','027','028','029','030','031','032','041','042','043','046','047','048','049','050','051','052','053','056','057','058','059','060','061','062','063','064','065','066','070','071','080','081','082','083','084','086','090','100','110','120','130','140','150','200','300','301','302','303','400','401','402','450','451','452','453','500','600') THEN CASE WHEN "SUBPORT_DETAILS"."ITEM_ID" = 0028 THEN "AMOUNT" END END) AS "ICNI",
+SUM(CASE WHEN "SUBPORT_DETAILS"."ACCT_CODE" = 651 THEN "AMOUNT" END) AS "RCA Cy",
+SUM(CASE WHEN "SUBPORT_DETAILS"."ACCT_CODE" = 681 THEN "AMOUNT" END) AS "RCA Py",
+SUM((CASE WHEN "SUBPORT_DETAILS"."ACCT_CODE" IN ('559', '611', '613', '620', '621', '628', '629', '678', '651', '681') THEN "AMOUNT" END)) AS "TOTAL_MISC", 
+SUM(CASE WHEN "SUBPORT_DETAILS"."ACCT_CODE" = 131 THEN "AMOUNT" END) AS "LRF", 
+SUM((CASE WHEN "SUBPORT_DETAILS"."ACCT_CODE" IN ('559', '611', '613', '620', '621', '628', '629', '678', '651', '681','131') THEN "AMOUNT" END)) AS "GRAND TOTAL"
+FROM "OR_MSTR" INNER JOIN "SUBPORT_DETAILS" ON "OR_MSTR"."APPLIC_ID" = "SUBPORT_DETAILS"."APPLIC_ID" 
+WHERE  (  OR_MSTR.ORDATE BETWEEN TO_DATE(:date_from, 'MM/DD/YYYY') AND TO_DATE(:date_to, 'MM/DD/YYYY'))  
+AND  OR_MSTR.ORSTAT = 'RELEASED' AND  OR_MSTR.LOCATION_CODE = :txt_location_code AND "OR_MSTR"."TELLER" = :txt_teller and "OR_MSTR"."OR_TYPE" = 'M' group by ("SUBPORT_DETAILS"."APPLIC_ID") , ("OR_MSTR"."ORNO"), "OR_MSTR"."FULLNAME1" ORDER BY "OR_MSTR"."ORNO"</value>
+  </data>
+  <data name="sqlDataSource1.ResultSchemaSerializable" xml:space="preserve">
+    <value>PERhdGFTZXQgTmFtZT0ic3FsRGF0YVNvdXJjZTEiPjxWaWV3IE5hbWU9IlF1ZXJ5Ij48RmllbGQgTmFtZT0iT1JOTyIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJGVUxMTkFNRTEiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0iNTU5IiBUeXBlPSJEZWNpbWFsIiAvPjxGaWVsZCBOYW1lPSI2MTEiIFR5cGU9IkRlY2ltYWwiIC8+PEZpZWxkIE5hbWU9IjYxMyIgVHlwZT0iRGVjaW1hbCIgLz48RmllbGQgTmFtZT0iNjIwIiBUeXBlPSJEZWNpbWFsIiAvPjxGaWVsZCBOYW1lPSI2MjEiIFR5cGU9IkRlY2ltYWwiIC8+PEZpZWxkIE5hbWU9IjYyOCIgVHlwZT0iRGVjaW1hbCIgLz48RmllbGQgTmFtZT0iNjI5IiBUeXBlPSJEZWNpbWFsIiAvPjxGaWVsZCBOYW1lPSI2NzgiIFR5cGU9IkRlY2ltYWwiIC8+PEZpZWxkIE5hbWU9IklDSSIgVHlwZT0iRGVjaW1hbCIgLz48RmllbGQgTmFtZT0iSUNOSSIgVHlwZT0iRGVjaW1hbCIgLz48RmllbGQgTmFtZT0iUkNBIEN5IiBUeXBlPSJEZWNpbWFsIiAvPjxGaWVsZCBOYW1lPSJSQ0EgUHkiIFR5cGU9IkRlY2ltYWwiIC8+PEZpZWxkIE5hbWU9IlRPVEFMX01JU0MiIFR5cGU9IkRlY2ltYWwiIC8+PEZpZWxkIE5hbWU9IkxSRiIgVHlwZT0iRGVjaW1hbCIgLz48RmllbGQgTmFtZT0iR1JBTkQgVE9UQUwiIFR5cGU9IkRlY2ltYWwiIC8+PC9WaWV3PjwvRGF0YVNldD4=</value>
+  </data>
+  <data name="xrLabel7.Text" xml:space="preserve">
+    <value>I hereby certify that the foregoing is a correct and complete records of all collections and deposits had by me in my
+capacity as _______________ of _______________________ during the period from __________________
+to _____________________ inclusives, as indicated in the corresponding collumns.</value>
+  </data>
+  <metadata name="sqlDataSource2.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 56</value>
+  </metadata>
+  <data name="customSqlQuery2.Sql" xml:space="preserve">
+    <value>SELECT "AIRPORT_OR_MSTR"."OR_NO",  "AIRPORT_OR_MSTR"."FULLNAME",
+SUM(CASE WHEN "AIRPORTS_PAYMENT_DETAILS"."ACCT_CODE" = 559 THEN "AMOUNT" END) AS "559", 
+SUM(CASE WHEN "AIRPORTS_PAYMENT_DETAILS"."ACCT_CODE" = 611 THEN "AMOUNT" END) AS "611", 
+SUM(CASE WHEN "AIRPORTS_PAYMENT_DETAILS"."ACCT_CODE" = 613 THEN "AMOUNT" END) AS "613", 
+SUM(CASE WHEN "AIRPORTS_PAYMENT_DETAILS"."ACCT_CODE" = 620 THEN "AMOUNT" END) AS "620", 
+SUM(CASE WHEN "AIRPORTS_PAYMENT_DETAILS"."ACCT_CODE" = 621 THEN "AMOUNT" END) AS "621", 
+SUM(CASE WHEN "AIRPORTS_PAYMENT_DETAILS"."ACCT_CODE" = 628 THEN "AMOUNT" END) AS "628", 
+SUM(CASE WHEN "AIRPORTS_PAYMENT_DETAILS"."ACCT_CODE" = 629 THEN "AMOUNT" END) AS "629", 
+SUM(CASE WHEN "AIRPORTS_PAYMENT_DETAILS"."ACCT_CODE" = 678 THEN "AMOUNT" END) AS "678", 
+SUM(CASE WHEN "AIRPORTS_PAYMENT_DETAILS"."ACCT_CODE" IN ('559','611','613','620','621','628','629','678') THEN "AMOUNT" END) AS "TOTAL MISC",
+SUM(CASE WHEN "AIRPORTS_PAYMENT_DETAILS"."ACCT_CODE" = 131 THEN "AMOUNT" END) AS "LRF",
+SUM(CASE WHEN "AIRPORTS_PAYMENT_DETAILS"."ACCT_CODE" IN ('559','611','613','620','621','628','629','678', '131') THEN "AMOUNT" END) AS "TOTAL MISC1"
+FROM "AIRPORT_OR_MSTR" INNER JOIN "AIRPORTS_PAYMENT_DETAILS" ON "AIRPORT_OR_MSTR"."APPLIC_ID" = "AIRPORTS_PAYMENT_DETAILS"."APPLIC_ID" 
+WHERE  TRUNC(AIRPORT_OR_MSTR.ORDATE) BETWEEN TO_DATE('09/02/2019', 'MM/DD/YYYY') AND TO_DATE('09/02/2019', 'MM/DD/YYYY') AND "AIRPORT_OR_MSTR"."OR_TYPE" = 'M' AND "AIRPORT_OR_MSTR"."PORT" = 'NAIA2'    
+group by  ("AIRPORT_OR_MSTR"."OR_NO"), ("AIRPORT_OR_MSTR"."FULLNAME"), ("AIRPORT_OR_MSTR"."APPLIC_ID") order by "AIRPORT_OR_MSTR"."OR_NO"</value>
+  </data>
+  <data name="sqlDataSource2.ResultSchemaSerializable" xml:space="preserve">
+    <value>PERhdGFTZXQgTmFtZT0ic3FsRGF0YVNvdXJjZTIiPjxWaWV3IE5hbWU9IlF1ZXJ5Ij48RmllbGQgTmFtZT0iT1JfTk8iIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0iRlVMTE5BTUUiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0iNTU5IiBUeXBlPSJEZWNpbWFsIiAvPjxGaWVsZCBOYW1lPSI2MTEiIFR5cGU9IkRlY2ltYWwiIC8+PEZpZWxkIE5hbWU9IjYxMyIgVHlwZT0iRGVjaW1hbCIgLz48RmllbGQgTmFtZT0iNjIwIiBUeXBlPSJEZWNpbWFsIiAvPjxGaWVsZCBOYW1lPSI2MjEiIFR5cGU9IkRlY2ltYWwiIC8+PEZpZWxkIE5hbWU9IjYyOCIgVHlwZT0iRGVjaW1hbCIgLz48RmllbGQgTmFtZT0iNjI5IiBUeXBlPSJEZWNpbWFsIiAvPjxGaWVsZCBOYW1lPSI2NzgiIFR5cGU9IkRlY2ltYWwiIC8+PEZpZWxkIE5hbWU9IlRPVEFMIE1JU0MiIFR5cGU9IkRlY2ltYWwiIC8+PEZpZWxkIE5hbWU9IkxSRiIgVHlwZT0iRGVjaW1hbCIgLz48RmllbGQgTmFtZT0iVE9UQUwgTUlTQzEiIFR5cGU9IkRlY2ltYWwiIC8+PC9WaWV3PjwvRGF0YVNldD4=</value>
+  </data>
+</root>

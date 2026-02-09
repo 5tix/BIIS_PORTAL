@@ -1,0 +1,113 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterRoot.master.cs" Inherits="BIIS_PORTAL.MasterRoot" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head runat="server">
+    <title><%= _SystemPageTitle %></title>
+    <noscript>
+        <meta http-equiv="Refresh" content="0;URL=/error/js.html" />
+    </noscript>
+    <meta name="viewport" content="width=device-width, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0" />
+    <link rel="apple-touch-icon" sizes="57x57" href="assets/favicon/apple-icon-57x57.png" />
+    <link rel="apple-touch-icon" sizes="60x60" href="assets/favicon/apple-icon-60x60.png" />
+    <link rel="apple-touch-icon" sizes="72x72" href="assets/favicon/apple-icon-72x72.png" />
+    <link rel="apple-touch-icon" sizes="76x76" href="assets/favicon/apple-icon-76x76.png" />
+    <link rel="apple-touch-icon" sizes="114x114" href="assets/favicon/apple-icon-114x114.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/favicon/apple-icon-120x120.png" />
+    <link rel="apple-touch-icon" sizes="144x144" href="assets/favicon/apple-icon-144x144.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="assets/favicon/apple-icon-152x152.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-icon-180x180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/android-icon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
+    <link rel="manifest" href="assets/favicon/manifest.json" />
+    <meta name="msapplication-TileColor" content="#ffffff" />
+    <meta name="msapplication-TileImage" content="assets/favicon/ms-icon-144x144.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="stylesheet" href="assets/css/materialize.min.css" type="text/css" />
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css" type="text/css" />
+    <link rel="stylesheet" href="assets/css/main.css" type="text/css" />
+    <script src="/assets/js/jquery-3.1.1.min.js"></script>
+    <script src="/assets/js/materialize.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $(".btn-menu").sideNav();
+        })
+    </script>
+    <asp:ContentPlaceHolder ID="contentplaceholder_MasterRoot_Head" runat="server"></asp:ContentPlaceHolder>
+</head>
+
+<body>
+    <main>
+        <form id="form1" runat="server">
+            <nav runat="server" id="navTop" visible="false" class="row z-depth-0 grey lighten-2">
+                <div class="col l12 nav-wrapper valign-wrapper">
+                    <a href="#" data-activates="slide-out" class="btn z-depth-0 transparent black-text fa-2x no-padding btn-menu">&#xf0c9;</a> &nbsp; &nbsp; <span class="flow-text black-text"><%= _SystemAppName %></span>
+                    <ul id="slide-out" class="side-nav grey darken-2">
+                        <li>
+                            <div class="userView">
+                                <div class="background">
+                                    <img runat="server" src="~/assets/images/bi_logo_bg_trans.png" />
+                                </div>
+                                <div class="row valign-wrapper">
+                                    <div class="col l4 s12">
+                                        <% if (_EmpImage == null)
+                                            { %>
+                                        <i class="fa fa-user-circle fa-3x"></i>
+                                        <% }
+                                            else
+                                            { %>
+                                        <img class="circle responsive-img" src='<%= _EmpImage %>' />
+                                        <% }  %>
+                                    </div>
+                                    <div class="col l8 s12">
+                                        <span class="white-text flow-text"><%= Session["DISPLAY_NAME"] %></span>
+                                    </div>
+                                </div>
+                                <ul>
+                                    <li>
+                                        <div class="divider"></div>
+                                    </li>
+                                    <li><a runat="server" href="~/user/account-settings.aspx" class="waves-effect white-text">&#xf013; &nbsp; Account Settings</a></li>
+                                    <li><a runat="server" href="~/user/employee-records.aspx" class="waves-effect white-text">&#xf109; &nbsp; Employee Records</a></li>
+                                    <li><a runat="server" href="~/logout.aspx" class="waves-effect white-text">&#xf08b; &nbsp; Log Out</a></li>
+                                </ul>
+                            </div>
+                            <dx:ASPxPanel runat="server" ID="panelLeftNav" ClientIDMode="Static" Visible="false" ClientInstanceName="panelLeftNav" FixedPositionOverlap="true">
+                                <PanelCollection>
+                                    <dx:PanelContent>
+                                        <dx:ASPxMenu ID="menuNav" runat="server" EnableSubMenuScrolling="true" Orientation="Vertical" Font-Size="Medium" Width="100%"></dx:ASPxMenu>
+                                    </dx:PanelContent>
+                                </PanelCollection>
+                            </dx:ASPxPanel>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            <asp:ContentPlaceHolder ID="contentplaceholder_MasterRoot_Content" runat="server"></asp:ContentPlaceHolder>
+            <div id="divAssemblyInformation" runat="server" class="sys-footer"></div>
+            <script>
+                function closePanelLeftNav() {
+                    panelLeftNav.SetVisible(false);
+                }
+                function openPanelLeftNav() {
+                    panelLeftNav.SetVisible(true);
+                }
+                function navToggle() {
+                    $("#panelLeftNav").toggle(250);
+                }
+            </script>
+        </form>
+    </main>
+    <footer class="page-footer transparent">
+        <div class="footer-copyright transparent">
+            <div class="container center black-text">
+                <%= _AssemblyCopyright %> &nbsp; | &nbsp; 
+                <%= _AssemblyBuildVersion %>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

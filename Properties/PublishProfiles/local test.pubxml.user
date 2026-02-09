@@ -1,0 +1,244 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit http://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <_PublishTargetUrl>C:\Websites\RMSS</_PublishTargetUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="administrator/manage-groups-page-access.aspx">
+      <publishTime>04/20/2017 16:07:05</publishTime>
+    </File>
+    <File Include="administrator/manage-groups.aspx">
+      <publishTime>04/20/2017 16:07:10</publishTime>
+    </File>
+    <File Include="administrator/manage-pages.aspx">
+      <publishTime>04/20/2017 16:07:14</publishTime>
+    </File>
+    <File Include="administrator/manage-user-groups.aspx">
+      <publishTime>04/20/2017 16:07:17</publishTime>
+    </File>
+    <File Include="administrator/manage-users.aspx">
+      <publishTime>04/20/2017 16:07:22</publishTime>
+    </File>
+    <File Include="assets/css/bootstrap.min.css">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/css/font-awesome.min.css">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/css/portal.css">
+      <publishTime>04/20/2017 10:08:01</publishTime>
+    </File>
+    <File Include="assets/favicon/android-icon-144x144.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/android-icon-192x192.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/android-icon-36x36.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/android-icon-48x48.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/android-icon-72x72.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/android-icon-96x96.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/apple-icon-114x114.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/apple-icon-120x120.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/apple-icon-144x144.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/apple-icon-152x152.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/apple-icon-180x180.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/apple-icon-57x57.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/apple-icon-60x60.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/apple-icon-72x72.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/apple-icon-76x76.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/apple-icon-precomposed.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/apple-icon.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/browserconfig.xml">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/favicon-16x16.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/favicon-32x32.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/favicon-96x96.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/favicon.ico">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/manifest.json">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/ms-icon-144x144.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/ms-icon-150x150.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/ms-icon-310x310.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/favicon/ms-icon-70x70.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/fonts/abel.ttf">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/fonts/fontawesome-webfont.eot">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/fonts/fontawesome-webfont.svg">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/fonts/fontawesome-webfont.ttf">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/fonts/fontawesome-webfont.woff">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/fonts/fontawesome-webfont.woff2">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/fonts/FontAwesome.otf">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/images/bg1.jpg">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/images/bg2.jpg">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/images/bg3.jpg">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/images/bg4.jpg">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/images/bg5.jpg">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/images/bg6.jpg">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/images/ph-seal.png">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/js/bootstrap.min.js">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/js/jquery-3.1.1.min.js">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="assets/js/jquery.backstretch.min.js">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="bin/BIIS_PORTAL.dll">
+      <publishTime>05/04/2017 16:54:37</publishTime>
+    </File>
+    <File Include="bin/DATA_ENCRYPTION.dll">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="bin/Oracle.DataAccess.dll">
+      <publishTime>09/26/2015 12:09:00</publishTime>
+    </File>
+    <File Include="default.aspx">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="employee/accomplishment-report/manage-my-accomplishment.aspx">
+      <publishTime>03/21/2017 10:28:52</publishTime>
+    </File>
+    <File Include="error-404.html">
+      <publishTime>03/21/2017 16:27:09</publishTime>
+    </File>
+    <File Include="error-no-js.html">
+      <publishTime>03/21/2017 16:12:18</publishTime>
+    </File>
+    <File Include="error/401.html">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="error/403.html">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="error/404.html">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="error/500.html">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="error/js.html">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="Global.asax">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="login.aspx">
+      <publishTime>03/23/2017 14:52:00</publishTime>
+    </File>
+    <File Include="MasterRoot.Master">
+      <publishTime>04/06/2017 17:39:50</publishTime>
+    </File>
+    <File Include="oja/manage-applicants.aspx">
+      <publishTime>05/03/2017 11:54:21</publishTime>
+    </File>
+    <File Include="oja/manage-job-group-list.aspx">
+      <publishTime>05/03/2017 11:48:50</publishTime>
+    </File>
+    <File Include="oja/manage-job-group.aspx">
+      <publishTime>05/02/2017 11:22:00</publishTime>
+    </File>
+    <File Include="oja/manage-plantilla.aspx">
+      <publishTime>04/25/2017 13:47:04</publishTime>
+    </File>
+    <File Include="oja/pds.aspx">
+      <publishTime>05/03/2017 11:53:31</publishTime>
+    </File>
+    <File Include="personnel/edit-employee.aspx">
+      <publishTime>04/26/2017 12:02:19</publishTime>
+    </File>
+    <File Include="personnel/manage-division-cluster.aspx">
+      <publishTime>03/24/2017 11:23:31</publishTime>
+    </File>
+    <File Include="personnel/manage-employee.aspx">
+      <publishTime>04/25/2017 09:53:30</publishTime>
+    </File>
+    <File Include="personnel/pds.aspx">
+      <publishTime>04/25/2017 09:10:22</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>05/04/2017 16:54:38</publishTime>
+    </File>
+  </ItemGroup>
+</Project>
